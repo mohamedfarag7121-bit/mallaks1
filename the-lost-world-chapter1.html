@@ -1,0 +1,2716 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Lost World - Chapter 1: A Dream of Adventure</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2c5282;
+            --primary-dark: #0f2440;
+            --accent: #e67e22;
+            --accent-light: #f39c12;
+            --accent-dark: #d35400;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --info: #3498db;
+            --warning: #f1c40f;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #2d3748;
+            --text-light: #718096;
+            --border: #e2e8f0;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Cairo', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(26, 54, 93, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 0 2rem;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 4px 30px rgba(0,0,0,0.2);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #fff;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f2440 0%, #1a365d 40%, #2c5282 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(230, 126, 34, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(52, 152, 219, 0.08) 0%, transparent 50%);
+            animation: heroFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes heroFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(1deg); }
+            66% { transform: translate(-20px, 20px) rotate(-1deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(230, 126, 34, 0.2);
+            color: var(--accent-light);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(230, 126, 34, 0.3);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: #fff;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-arabic {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.9rem 2rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(230, 126, 34, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-outline:hover {
+            border-color: #fff;
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.4);
+            animation: bounce 2s infinite;
+            z-index: 2;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* ========== SECTIONS ========== */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-full {
+            padding: 5rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header .arabic-subtitle {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .divider {
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+            margin: 1rem auto;
+        }
+
+        /* ========== CARDS ========== */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            margin-bottom: 2rem;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-3px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .card-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .card-icon.blue { background: rgba(52, 152, 219, 0.1); color: var(--info); }
+        .card-icon.green { background: rgba(39, 174, 96, 0.1); color: var(--success); }
+        .card-icon.orange { background: rgba(230, 126, 34, 0.1); color: var(--accent); }
+        .card-icon.red { background: rgba(231, 76, 60, 0.1); color: var(--danger); }
+
+        .card-header h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .card-header .arabic-label {
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* ========== CONTENT BLOCKS ========== */
+        .content-block {
+            margin-bottom: 2rem;
+        }
+
+        .english-text {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e8f4fd 100%);
+            border-left: 4px solid var(--info);
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+            line-height: 1.9;
+        }
+
+        .arabic-text {
+            background: linear-gradient(135deg, #fff9f0 0%, #fef5e7 100%);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 1rem;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1rem;
+            line-height: 2;
+            direction: rtl;
+        }
+
+        .explanation-en {
+            background: linear-gradient(135deg, #f0faf4 0%, #e8f8ef 100%);
+            border-left: 4px solid var(--success);
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 1rem;
+        }
+
+        .explanation-ar {
+            background: linear-gradient(135deg, #fdf5ff 0%, #f5eaff 100%);
+            border-left: 4px solid #9b59b6;
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+        }
+
+        .label-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+        }
+
+        .label-en { background: var(--info); color: #fff; }
+        .label-ar { background: var(--accent); color: #fff; }
+        .label-explain { background: var(--success); color: #fff; }
+        .label-explain-ar { background: #9b59b6; color: #fff; }
+
+        /* ========== QUESTIONS ========== */
+        .question-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .question-card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .question-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+
+        .question-text {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        .question-arabic {
+            font-family: 'Cairo', sans-serif;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            direction: rtl;
+        }
+
+        .answer-toggle {
+            background: none;
+            border: 2px solid var(--info);
+            color: var(--info);
+            padding: 0.5rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .answer-toggle:hover {
+            background: var(--info);
+            color: #fff;
+        }
+
+        .answer-content {
+            display: none;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px dashed var(--border);
+        }
+
+        .answer-content.show {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .jre-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .jre-item {
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+
+        .jre-item h4 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .jre-justify h4 { color: var(--info); }
+        .jre-reasoning h4 { color: var(--accent); }
+        .jre-evidence h4 { color: var(--success); }
+
+        /* ========== TABLES ========== */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin: 2rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            font-size: 0.95rem;
+        }
+
+        thead {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        th {
+            padding: 1rem 1.2rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        tr:hover {
+            background: #f7fafc;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .term-en {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .term-ar {
+            font-family: 'Cairo', sans-serif;
+            color: var(--accent-dark);
+            direction: rtl;
+        }
+
+        /* ========== MCQ ========== */
+        .mcq-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+
+        .mcq-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 1rem 1.2rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--card-bg);
+        }
+
+        .mcq-option:hover {
+            border-color: var(--info);
+            background: rgba(52, 152, 219, 0.05);
+        }
+
+        .mcq-option.selected {
+            border-color: var(--info);
+            background: rgba(52, 152, 219, 0.1);
+        }
+
+        .mcq-option.correct {
+            border-color: var(--success);
+            background: rgba(39, 174, 96, 0.1);
+        }
+
+        .mcq-option.incorrect {
+            border-color: var(--danger);
+            background: rgba(231, 76, 60, 0.1);
+        }
+
+        .mcq-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .mcq-option.selected .mcq-letter {
+            background: var(--info);
+            color: #fff;
+        }
+
+        .mcq-option.correct .mcq-letter {
+            background: var(--success);
+            color: #fff;
+        }
+
+        .mcq-option.incorrect .mcq-letter {
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .mcq-option-text {
+            flex: 1;
+        }
+
+        .mcq-option-en {
+            font-weight: 500;
+        }
+
+        .mcq-option-ar {
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            direction: rtl;
+        }
+
+        /* ========== TRUE/FALSE ========== */
+        .tf-buttons {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .tf-btn {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--card-bg);
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: var(--transition);
+            font-family: inherit;
+            text-align: center;
+        }
+
+        .tf-btn.true-btn:hover { border-color: var(--success); color: var(--success); }
+        .tf-btn.false-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+        .tf-btn.selected.correct {
+            border-color: var(--success);
+            background: rgba(39, 174, 96, 0.1);
+            color: var(--success);
+        }
+
+        .tf-btn.selected.incorrect {
+            border-color: var(--danger);
+            background: rgba(231, 76, 60, 0.1);
+            color: var(--danger);
+        }
+
+        /* ========== MATCHING ========== */
+        .matching-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 1rem 0;
+        }
+
+        .matching-item {
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .matching-item:hover {
+            border-color: var(--info);
+        }
+
+        .matching-item.selected {
+            border-color: var(--accent);
+            background: rgba(230, 126, 34, 0.1);
+        }
+
+        .matching-item.matched {
+            border-color: var(--success);
+            background: rgba(39, 174, 96, 0.1);
+        }
+
+        /* ========== FILL IN BLANK ========== */
+        .fill-blank {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 1rem;
+        }
+
+        .fill-blank-text {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .blank-input {
+            display: inline-block;
+            border: none;
+            border-bottom: 3px solid var(--accent);
+            background: rgba(230, 126, 34, 0.05);
+            padding: 0.3rem 1rem;
+            font-size: 1rem;
+            font-family: inherit;
+            color: var(--primary);
+            font-weight: 600;
+            min-width: 150px;
+            transition: var(--transition);
+        }
+
+        .blank-input:focus {
+            outline: none;
+            border-bottom-color: var(--info);
+            background: rgba(52, 152, 219, 0.05);
+        }
+
+        .blank-input.correct {
+            border-bottom-color: var(--success);
+            background: rgba(39, 174, 96, 0.1);
+            color: var(--success);
+        }
+
+        .blank-input.incorrect {
+            border-bottom-color: var(--danger);
+            background: rgba(231, 76, 60, 0.1);
+            color: var(--danger);
+        }
+
+        .fill-hint {
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+            direction: rtl;
+        }
+
+        /* ========== EXERCISE SECTION ========== */
+        .exercise-box {
+            background: linear-gradient(135deg, #fef9f0 0%, #fef5e7 100%);
+            border: 2px solid var(--accent);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .exercise-box h3 {
+            color: var(--accent-dark);
+            margin-bottom: 1rem;
+        }
+
+        .solution-step {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba(255,255,255,0.7);
+            border-radius: var(--radius-sm);
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .final-answer {
+            background: var(--primary);
+            color: #fff;
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .final-answer.ar {
+            font-family: 'Cairo', sans-serif;
+            background: var(--accent);
+        }
+
+        /* ========== ACTIVITIES ========== */
+        .activity-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+            border-top: 4px solid var(--info);
+        }
+
+        .activity-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .activity-card h3 .emoji {
+            font-size: 1.3rem;
+        }
+
+        /* ========== QUICK REVIEW ========== */
+        .review-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .review-list li {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            transition: var(--transition);
+        }
+
+        .review-list li:hover {
+            background: #f7fafc;
+        }
+
+        .review-list li:last-child {
+            border-bottom: none;
+        }
+
+        .review-bullet {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 8px;
+        }
+
+        /* ========== SCORE ========== */
+        .score-display {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: #fff;
+            padding: 2rem;
+            border-radius: var(--radius);
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .score-number {
+            font-size: 3rem;
+            font-weight: 800;
+        }
+
+        .score-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* ========== CASE STUDY ========== */
+        .case-study {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e8f4fd 100%);
+            border: 2px solid var(--info);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .case-study h3 {
+            color: var(--info);
+            margin-bottom: 1rem;
+        }
+
+        .case-study-text {
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+            border-left: 3px solid var(--info);
+        }
+
+        /* ========== PROGRESS BAR ========== */
+        .progress-container {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--border);
+            z-index: 999;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--info));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* ========== BACK TO TOP ========== */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 100;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* ========== DARK MODE TOGGLE ========== */
+        .theme-toggle {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            z-index: 100;
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* ========== DARK MODE ========== */
+        body.dark-mode {
+            --bg: #0f1724;
+            --card-bg: #1a2332;
+            --text: #e2e8f0;
+            --text-light: #a0aec0;
+            --border: #2d3748;
+        }
+
+        body.dark-mode .english-text { background: linear-gradient(135deg, #1a2332 0%, #1e3a5f 100%); }
+        body.dark-mode .arabic-text { background: linear-gradient(135deg, #2d1f0f 0%, #3d2a0f 100%); }
+        body.dark-mode .explanation-en { background: linear-gradient(135deg, #0f2318 0%, #153020 100%); }
+        body.dark-mode .explanation-ar { background: linear-gradient(135deg, #1f0f2d 0%, #2a1540 100%); }
+        body.dark-mode .mcq-option { background: var(--card-bg); }
+        body.dark-mode .tf-btn { background: var(--card-bg); }
+        body.dark-mode .exercise-box { background: linear-gradient(135deg, #2d1f0f 0%, #3d2a0f 100%); }
+        body.dark-mode .case-study { background: linear-gradient(135deg, #0f1724 0%, #1a2332 100%); }
+        body.dark-mode tr:hover { background: #1e2d3d; }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .nav-links { 
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: var(--primary);
+                flex-direction: column;
+                padding: 1rem;
+                border-top: 1px solid rgba(255,255,255,0.1);
+            }
+            .nav-links.open { display: flex; }
+            .menu-toggle { display: block; }
+            .hero h1 { font-size: 2rem; }
+            .section-header h2 { font-size: 1.8rem; }
+            .jre-grid { grid-template-columns: 1fr; }
+            .matching-grid { grid-template-columns: 1fr; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .section { padding: 3rem 1rem; }
+            .section-full { padding: 3rem 1rem; }
+            .card { padding: 1.5rem; }
+            .question-card { padding: 1.5rem; }
+        }
+
+        /* ========== PRINT ========== */
+        @media print {
+            .navbar, .back-to-top, .theme-toggle, .progress-container, .answer-toggle { display: none; }
+            .answer-content { display: block !important; }
+            .hero { min-height: auto; padding: 2rem; }
+            .card, .question-card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-content">
+            <a href="#top" class="nav-logo">📚 The Lost <span>World</span></a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#top" class="active">Home</a></li>
+                <li><a href="#translation">Translation</a></li>
+                <li><a href="#questions">Questions</a></li>
+                <li><a href="#glossary">Glossary</a></li>
+                <li><a href="#examples">Examples</a></li>
+                <li><a href="#exercises">Exercises</a></li>
+                <li><a href="#activities">Activities</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#review">Review</a></li>
+                <li><a href="#final-test">Final Test</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="top">
+        <div class="hero-content">
+            <div class="hero-badge">📖 Chapter 1 — Novel Study</div>
+            <h1>The Lost World</h1>
+            <div class="hero-arabic">العالم المفقود — الفصل الأول</div>
+            <h1><span>A Dream of Adventure</span></h1>
+            <p>A complete bilingual educational material with translation, explanation, exercises, and quizzes</p>
+            <div class="hero-buttons">
+                <a href="#translation" class="btn btn-primary">📖 Start Reading</a>
+                <a href="#quiz" class="btn btn-outline">📝 Take the Quiz</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">▼</div>
+    </section>
+
+    <!-- ==================== CONTENT ANALYSIS ==================== -->
+    <section class="section" id="analysis">
+        <div class="section-header">
+            <h2>Content Analysis</h2>
+            <div class="arabic-subtitle">تحليل المحتوى وتقسيمه إلى موضوعات</div>
+            <div class="divider"></div>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Topic (EN)</th>
+                        <th>الموضوع بالعربية</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>Edward Malone's Background & Motivation</td><td class="term-ar">خلفية إدوارد مالون ودوافعه</td></tr>
+                    <tr><td>2</td><td>Gladys Hungerton's Rejection & Her Idea of Courage</td><td class="term-ar">رفض جليدز وفكرتها عن الشجاعة</td></tr>
+                    <tr><td>3</td><td>Malone's Request to McArdle</td><td class="term-ar">طلب مالون من ماكاردل</td></tr>
+                    <tr><td>4</td><td>The Deceptive Letter to Challenger</td><td class="term-ar">رسالة الخداع إلى تشالنجر</td></tr>
+                    <tr><td>5</td><td>The Visit to Professor Challenger</td><td class="term-ar">زيارة البروفيسور تشالنجر</td></tr>
+                    <tr><td>6</td><td>Chapter Summary Questions</td><td class="term-ar">أسئلة ملخص الفصل</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ==================== PART 1: TRANSLATION ==================== -->
+    <section class="section" id="translation">
+        <div class="section-header">
+            <h2>Part One: Full Translation & Explanation</h2>
+            <div class="arabic-subtitle">الجزء الأول: الترجمة الكاملة والشرح</div>
+            <div class="divider"></div>
+        </div>
+
+        <!-- SECTION 1 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon blue">📖</div>
+                <div>
+                    <h3>Section 1: Edward Malone's Background</h3>
+                    <div class="arabic-label">القسم الأول: خلفية إدوارد مالون</div>
+                </div>
+            </div>
+
+            <div class="content-block">
+                <span class="label-tag label-en">English Text</span>
+                <div class="english-text">
+                    My name is Edward Malone, and at the time this story began I was a young reporter on the Daily Gazette in London. I was twenty-three, full of energy, and certain that a great life was waiting for me. The problem was that I had no idea how to begin it.
+                </div>
+
+                <span class="label-tag label-ar">الترجمة العربية</span>
+                <div class="arabic-text">
+                   سمي إدوارد مالون، وعندما بدأت هذه القصة كنتُ شاباً طموحاً يعمل صحفياً في صحيفة "ديلي غازيت" في لندن. كنتُ في الثالثة والعشرين من عمري، مليئاً بالطاقة، وواثقاً من أن حياة عظيمة تنتظرني. المشكلة أنني لم أكن أعرف كيف أبدأها.
+                </div>
+
+                <span class="label-tag label-explain">English Explanation</span>
+                <div class="explanation-en">
+                    Edward Malone introduces himself as a young, ambitious journalist working in London. He is only 23 years old, full of energy, and believes that something great awaits him — but he doesn't know how to achieve it. This sets up his character as someone who is eager for purpose and meaning in life.
+                </div>
+
+                <span class="label-tag label-explain-ar">الشرح بالعربية</span>
+                <div class="explanation-ar">
+                    يُقدّم إدوارد مالون نفسه كشاب طموح يعمل صحفياً في لندن. عمره 23 عاماً، مليء بالطاقة، ويؤمن بأن شيئاً عظيماً ينتظره — لكنه لا يعرف كيف يصل إليه. هذا يُظهر شخصيته كإنسان يبحث عن هدف ومعنى في حياته.
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon orange">💔</div>
+                <div>
+                    <h3>Section 2: Gladys Hungerton's Rejection</h3>
+                    <div class="arabic-label">القسم الثاني: رفض جليدز هنجرتون</div>
+                </div>
+            </div>
+
+            <div class="content-block">
+                <span class="label-tag label-en">English Text</span>
+                <div class="english-text">
+                    There was also Gladys Hungerton. I admired her more than anyone I had ever met, and one evening I finally asked her to marry me. She did not laugh at me or become angry. Instead, she looked serious and told me that she valued our friendship but did not love me in the way I hoped.<br><br>
+                    Gladys said: <strong>"I love a man who has done something brave. Someone who has faced danger, traveled into the unknown, and proved that he can act when it matters."</strong><br><br>
+                    I tried to joke. "So I must discover a new country before you will consider me?"<br><br>
+                    "Not for me," she replied. "If a man is truly brave, he does not act just to impress someone else. He acts because courage is part of his character."<br><br>
+                    Her words stayed with me. I left her house feeling disappointed, but also strangely excited. London suddenly seemed too safe. I wanted a challenge — something that would test me and give my life a clearer purpose.
+                </div>
+
+                <span class="label-tag label-ar">الترجمة العربية</span>
+                <div class="arabic-text">
+                    هناك أيضاً جليدز هنجرتون. كنتُ أُعجب بها أكثر من أي شخص قابلته، وفي أحد المساءات طلبتُ منها الزواج. لم تضحك عليّ أو تغضب. بدلاً من ذلك، نظرتُ إليّ بجدّة وأخبرتني أنها تُقدّر صداقتنا لكنها لا تحبني بالطريقة التي أتمناها.<br><br>
+                    قالت جليدز: <strong>"أُحب رجلاً فعل شيئاً شجاعاً. شخصاً واجه الخطر، وسافر إلى المجهول، وأثبت أنه قادر على التصرف عندما يكون ذلك مهماً."</strong><br><br>
+                    حاولتُ أن أمزح. "إذن يجب أن أكتشف دولة جديدة قبل أن تُفكّرين فيّ؟"<br><br>
+                    "ليس من أجلي"، ردّت. "إذا كان الرجل شجاعاً حقاً، فلن يتصرف فقط لإعجاب شخص آخر. يتصرف لأن الشجاعة جزء من شخصيته."<br><br>
+                    بقيت كلماتها معي. غادرتُ منزلها وشعرتُ بخيبة أمل، لكنني شعرتُ أيضاً بحماس غريب. بدت لندن فجأة آمنة جداً. أردتُ تحدياً — شيئاً سيختبرني ويمنح حياتي هدفاً أوضح.
+                </div>
+
+                <span class="label-tag label-explain">English Explanation</span>
+                <div class="explanation-en">
+                    <strong>This is the turning point of the chapter.</strong> Gladys rejects Malone's proposal but gives him a condition: she wants a man who has proven himself through courage. Her key insight is that true bravery comes from character, not from trying to impress others. This motivates Malone to seek adventure — not just to win Gladys, but because her words awaken a desire for purpose.<br><br>
+                    <strong>Key Concept — Courage:</strong> Gladys defines courage as:<br>
+                    • Facing danger<br>
+                    • Traveling into the unknown<br>
+                    • Proving you can act when it matters<br>
+                    • Having bravery as part of your character (not just for show)
+                </div>
+
+                <span class="label-tag label-explain-ar">الشرح بالعربية</span>
+                <div class="explanation-ar">
+                    <strong>هذه هي نقطة التحول في الفصل.</strong> ترفض جليدز طلب مالون للزواج لكنها تعطيه شرطاً: تريد رجلاً أثبت نفسه من خلال الشجاعة. رؤيتها الجوهرية هي أن الشجاعة الحقيقية تأتي من الشخصية، وليس من محاولة إعجاب الآخرين. هذا يدفع مالون للبحث عن المغامرة — ليس فقط للفوز بجليدز، بل لأن كلماتها تُوقظ فيه الرغبة في إعطاء حياته هدفاً.<br><br>
+                    <strong>المفهوم الأساسي — الشجاعة:</strong> تُعرّف جليدز الشجاعة بأنها:<br>
+                    • مواجهة الخطر<br>
+                    • السفر إلى المجهول<br>
+                    • إثبات القدرة على التصرف عندما يكون ذلك مهماً<br>
+                    • أن تكون الشجاعة جزءاً من شخصيتك (وليس فقط للعرض)
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon green">📰</div>
+                <div>
+                    <h3>Section 3: Malone's Request to McArdle</h3>
+                    <div class="arabic-label">القسم الثالث: طلب مالون من ماكاردل</div>
+                </div>
+            </div>
+
+            <div class="content-block">
+                <span class="label-tag label-en">English Text</span>
+                <div class="english-text">
+                    The next evening I went straight to my editor, Mr McArdle. He was an experienced newspaper man who had seen every kind of young reporter. When I asked him to send me on a dangerous assignment, he pushed his glasses up and stared at me.<br><br>
+                    "You want danger?" he said. "Most sensible people want to avoid it."<br><br>
+                    "I want a real story, sir. Something difficult."<br><br>
+                    He studied me for a moment, then smiled. "Perhaps I do have a job for you. Have you heard of Professor George Edward Challenger?"<br><br>
+                    Of course I had. Almost everyone in the newspaper world knew his name. Challenger was a famous zoologist, brilliant but extremely difficult. He had recently returned from South America with an extraordinary story about unknown animals. When scientists questioned him, he refused to give clear details. When reporters tried to interview him, he often threw them out of his house — sometimes literally.<br><br>
+                    "Do you want me to interview him?" I asked.<br><br>
+                    "If you can get through the front door," McArdle replied. "Two years ago Challenger traveled alone through a little-known part of South America. He came back claiming that something remarkable had happened. He had damaged photographs, strange sketches, and a few pieces of evidence, but he would not reveal the exact place. Most people think he is either mistaken or lying. Find out which."
+                </div>
+
+                <span class="label-tag label-ar">الترجمة العربية</span>
+                <div class="arabic-text">
+                    في المساء التالي ذهبتُ مباشرة إلى محرري، السيد ماكاردل. كان رجلاً صحفياً خبيراً رأى كل أنواع الصحفيين الشباب. عندما طلبتُ منه أن يُرسلني في مهمة خطيرة، رفع نظارته وحدّق فيّ.<br><br>
+                    "تريد الخطر؟" قال. "معظم الناس العاقلين يريدون تجنبه."<br><br>
+                    "أريد قصة حقيقية يا سيدي. شيئاً صعباً."<br><br>
+                    درّني للحظة، ثم ابتسم. "ربما لديّ عمل لك. هل سمعتَ بالبروفيسور جورج إدوارد تشالنجر؟"<br><br>
+                    بالطبع سمعتُ به. كل من في عالم الصحف تقريباً يعرف اسمه. كان تشالنجر عالماً في علم الحيوان مشهوراً، عبقرياً لكنه صعب المراس. عاد مؤخراً من أمريكا الجنوبية بقصة غير عادية عن حيوانات مجهولة. عندما سأله العلماء، رفض إعطاء تفاصيل واضحة. عندما حاول الصحفيون مقابلته، كان يطردهم من منزله — أحياناً بالحرفية.<br><br>
+                    "تريدني أن أُجري مقابلة معه؟" سألتُ.<br><br>
+                    "إذا استطعتَ الدخول من الباب الأمامي"، ردّ ماكاردل. "قبل عامين سافر تشالنجر وحده عبر جزء غير معروف من أمريكا الجنوبية. عاد مدعياً أن شيئاً مدهشاً حدث. كان لديه صور مُتلفة، رسومات غريبة، وبعض الأدلة، لكنه رفض الإفصاح عن المكان بالضبط. معظم الناس يعتقدون أنه إما مخطئ أو يكذب. اكتشف أيهما."
+                </div>
+
+                <span class="label-tag label-explain">English Explanation</span>
+                <div class="explanation-en">
+                    Malone goes to his editor to ask for a dangerous assignment. McArdle offers him the challenge of interviewing Professor Challenger — a brilliant but difficult zoologist who claims to have discovered unknown animals in South America but refuses to share details. Most people think Challenger is lying. McArdle wants Malone to find the truth.<br><br>
+                    <strong>Key points about Challenger:</strong><br>
+                    • Famous zoologist<br>
+                    • Recently returned from South America<br>
+                    • Claims to have found unknown animals<br>
+                    • Has damaged photographs and sketches as evidence<br>
+                    • Refuses to reveal the exact location<br>
+                    • Hates journalists — throws them out of his house<br>
+                    • Most people think he is either mistaken or lying
+                </div>
+
+                <span class="label-tag label-explain-ar">الشرح بالعربية</span>
+                <div class="explanation-ar">
+                    يذهب مالون إلى محرره لطلب مهمة خطيرة. يعرض عليه ماكاردل تحدي مقابلة البروفيسور تشالنجر — عالم حيوان عبقري لكنه صعب المراس، يدّعي أنه اكتشف حيوانات مجهولة في أمريكا الجنوبية لكنه يرفض مشاركة التفاصيل. معظم الناس يعتقدون أن تشالنجر يكذب. يريد ماكاردل من مالون أن يكتشف الحقيقة.<br><br>
+                    <strong>نقاط مهمة عن تشالنجر:</strong><br>
+                    • عالم حيوان مشهور<br>
+                    • عاد مؤخراً من أمريكا الجنوبية<br>
+                    • يدّعي أنه وجد حيوانات مجهولة<br>
+                    • لديه صور مُتلفة ورسومات كأدلة<br>
+                    • يرفض الكشف عن الموقع بالضبط<br>
+                    • يكره الصحفيين — يطردهم من منزله<br>
+                    • معظم الناس يعتقدون أنه مخطئ أو يكذب
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon red">✉️</div>
+                <div>
+                    <h3>Section 4: The Deceptive Letter</h3>
+                    <div class="arabic-label">القسم الرابع: رسالة الخداع</div>
+                </div>
+            </div>
+
+            <div class="content-block">
+                <span class="label-tag label-en">English Text</span>
+                <div class="english-text">
+                    This was exactly the kind of chance I had been looking for. Yet there was one problem: Challenger hated journalists. If I arrived honestly and said I worked for the Gazette, the interview would probably end before it began.<br><br>
+                    That night I went to the Savage Club, where many writers and scientists met. I found my friend Tarp Henry, who worked for a scientific journal, and asked what he knew about Challenger.<br><br>
+                    "He is clever," Henry said, "but impossible. He argues with everyone. At a scientific meeting in Vienna he almost started a battle over a theory of evolution. If you want to speak to him, do not mention newspapers."<br><br>
+                    That gave me an idea. I asked Henry to find Challenger's latest scientific paper. It was full of technical language I barely understood, but I copied one complicated sentence and used it in a letter. I pretended to be a young student who admired Challenger's work but had a question about one of his arguments.<br><br>
+                    Henry read the letter and laughed. "You are taking a risk, Malone. He may realize at once that you know nothing about the subject."<br><br>
+                    "I only need to get inside his study," I said. "After that, I will take my chance."<br><br>
+                    Two days later a reply arrived. The handwriting looked as aggressive as the man himself. Challenger wrote that my question showed poor understanding, but he was willing to explain the matter in person. He gave me an appointment for eleven o'clock on Wednesday morning.
+                </div>
+
+                <span class="label-tag label-ar">الترجمة العربية</span>
+                <div class="arabic-text">
+                    كان هذا بالضبط نوع الفرصة التي كنتُ أبحث عنها. لكن كانت هناك مشكلة واحدة: تشالنجر كان يكره الصحفيين. إذا ذهبتُ بصراحة وقلتُ أنني أعمل في الـ غازيت، فربما تنتهي المقابلة قبل أن تبدأ.<br><br>
+                    في تلك الليلة ذهبتُ إلى نادي سافاج، حيث يلتقي كثير من الكتاب والعلماء. وجدتُ صديقي ترب هنري، الذي يعمل في مجلة علمية، وسألتُه ما يعرفه عن تشالنجر.<br><br>
+                    "هو ذكي"، قال هنري، "لكنه مستحيل. يجادل مع الجميع. في اجتماع علمي في فيينا كاد يبدأ معركة حول نظرية التطور. إذا أردتَ التحدث معه، لا تذكر الصحف."<br><br>
+                    أعطاني ذلك فكرة. طلبتُ من هنري أن يبحث عن أحدث ورقة علمية لتشالنجر. كانت مليئة بلغة تقنية بالكاد أفهمها، لكنني نسختُ جملة معقدة واستخدمتها في رسالة. تظاهرتُ بأنني طالب شاب يُعجب بعمل تشالنجر لكن لديه سؤال حول أحد حججه.<br><br>
+                   قرأ هنري الرسالة وضحك. "أنت تاخذ خطر يا مالون. قد يدرك فوراً أنك لا تعرف شيئاً عن الموضوع."<br><br>
+                    "أحتاج فقط للدخول إلى مكتبه"، قلتُ. "بعد ذلك، سآخذ فرستي."<br><br>
+                    بعد يومين وصل رد. الخط يبدو عدوانياً كما الرجل نفسه. كتب تشالنجر أن سؤالي يُظهر فهماً ضعيفاً، لكنه مستعد لشرح الموضوع شخصياً. أعطاني موعداً الساعة الحادية عشرة صباح يوم الأربعاء.
+                </div>
+
+                <span class="label-tag label-explain">English Explanation</span>
+                <div class="explanation-en">
+                    Malone uses a clever strategy: he writes a deceptive letter pretending to be an admiring student. He copies a complicated sentence from Challenger's scientific paper to sound authentic. Despite the risk of being discovered, Malone succeeds in getting an appointment. This shows his determination and willingness to take risks — but also raises moral questions about honesty.<br><br>
+                    <strong>Malone's Strategy (Step by Step):</strong><br>
+                    Step 1: Identify the obstacle — Challenger hates journalists<br>
+                    Step 2: Get advice from someone who knows Challenger (Tarp Henry)<br>
+                    Step 3: Learn that mentioning newspapers will end the interview<br>
+                    Step 4: Find Challenger's latest scientific paper<br>
+                    Step 5: Copy a complicated sentence to sound knowledgeable<br>
+                    Step 6: Write a letter pretending to be an admiring student<br>
+                    Step 7: Successfully get an appointment
+                </div>
+
+                <span class="label-tag label-explain-ar">الشرح بالعربية</span>
+                <div class="explanation-ar">
+                    يستخدم مالون استراتيجية ذكية: يكتب رسالة خداعية متظاهراً بأنه طالب معجب. ينسخ جملة معقدة من ورقة تشالنجر العلمية ليبدو أصيلاً. رغم خطر الاكتشاف، ينجح مالون في الحصول على موعد. هذا يُظهر عزيمته واستعداده لتحمل المخاطر — لكنه أيضاً يثير أسئلة أخلاقية حول الصدق.<br><br>
+                    <strong>استراتيجية مالون (خطوة بخطوة):</strong><br>
+                    الخطوة 1: تحديد العقبة — تشالنجر يكره الصحفيين<br>
+                    الخطوة 2: الحصول على نصيحة من شخص يعرف تشالنجر (ترب هنري)<br>
+                    الخطوة 3: معرفة أن ذكر الصحف سينهي المقابلة<br>
+                    الخطوة 4: العثور على أحدث ورقة علمية لتشالنجر<br>
+                    الخطوة 5: نسخ جملة معقدة للبocio بالمعرفة<br>
+                    الخطوة 6: كتابة رسالة متظاهراً بأنه طالب معجب<br>
+                    الخطوة 7: الحصول بنجاح على موعد
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 5 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon blue">🏠</div>
+                <div>
+                    <h3>Section 5: The Visit to Professor Challenger</h3>
+                    <div class="arabic-label">القسم الخامس: زيارة البروفيسور تشالنجر</div>
+                </div>
+            </div>
+
+            <div class="content-block">
+                <span class="label-tag label-en">English Text</span>
+                <div class="english-text">
+                    I should have been nervous. Instead, I felt as if my real life had finally begun.<br><br>
+                    On Wednesday I traveled to Professor Challenger's large house in Kensington. A quiet servant named Austin opened the door. Before he could take me to the study, a small, lively woman stopped me in the hall.<br><br>
+                    "You have come to see my husband?" she asked.<br><br>
+                    "Yes, Mrs Challenger."<br><br>
+                    She lowered her voice. "Then I should warn you. George is a perfectly impossible person. If he becomes angry, do not argue too long."<br><br>
+                    A deep voice suddenly roared from behind a closed door. Austin opened it, and I entered. Professor Challenger sat behind a wide desk covered with books, maps, fossils, and papers.<br><br>
+                    He was shorter than I expected, but enormously broad. His black beard spread across his chest, and his sharp grey-blue eyes seemed to measure every weakness in me.<br><br>
+                    "Well?" he demanded. "You are the young man who has difficulty understanding plain science?"<br><br>
+                    I had entered looking for adventure. I had found it sooner than I expected.
+                </div>
+
+                <span class="label-tag label-ar">الترجمة العربية</span>
+                <div class="arabic-text">
+                    كان يجب أن أكون متوتراً. بدلاً من ذلك، شعرتُ وكأن حياتي الحقيقية بدأت أخيراً.<br><br>
+                    في الأربعاء سافرتُ إلى منزل البروفيسور تشالنجر الكبير في كينسينغتون. خادم هادئ يُدعى أوستن فتح الباب. قبل أن يأخذني إلى المكتب، توقفتني امرأة صغيرة حيوية في الصالة.<br><br>
+                    "جئتَ لرؤية زوجي؟" سألت.<br><br>
+                    "نعم، السيدة تشالنجر."<br><br>
+                   خفضت صوتها. "إذن يجب أن أُحذرك. جورج شخص مستحيل تماماً. إذا غضب، لا تجادل طويلاً."<br><br>
+                    صوت عميق دُنّ فجأة من خلف باب مغلق. فتحه أوستن، ودخلتُ. جلس البروفيسور تشالنجر خلف مكتب واسع مغطى بالكتب والخرائط والأحافير والأوراق.<br><br>
+                    كان أقصر مما توقعتُ، لكنه عريض بشكل هائل. انتشر لحاؤه الأسود على صدره، وبدت عيونه الرمادية الزرقاء الحادة تقيس كل ضعف فيّ.<br><br>
+                    "حسناً؟" طلب. "أنت الشاب الذي يجد صعوبة في فهم العلم البسيط؟"<br><br>
+                    دخلتُ باحثاً عن المغامرة. وجدتُها أب مما توقعتُ.
+                </div>
+
+                <span class="label-tag label-explain">English Explanation</span>
+                <div class="explanation-en">
+                    Malone finally meets Professor Challenger. Mrs. Challenger warns him about her husband's difficult temperament. When Malone enters, he sees a powerful, intimidating figure — short but very broad, with a black beard and sharp eyes. Challenger's first words are challenging and slightly mocking.<br><br>
+                    <strong>The chapter ends with a powerful line:</strong> "I had entered looking for adventure. I had found it sooner than I expected." This means Malone realizes that meeting Challenger IS the adventure — it begins right there in the study, not in South America.<br><br>
+                    <strong>Character Description — Challenger:</strong><br>
+                    • Short but enormously broad<br>
+                    • Black beard spread across his chest<br>
+                    • Sharp grey-blue eyes that "measure every weakness"<br>
+                    • Aggressive handwriting<br>
+                    • First words are mocking — he tests Malone immediately<br>
+                    • Surrounded by books, maps, fossils, and papers
+                </div>
+
+                <span class="label-tag label-explain-ar">الشرح بالعربية</span>
+                <div class="explanation-ar">
+                    يلتقي مالون أخيراً بالبروفيسور تشالنجر. تحذّره السيدة تشالنجر من طبيعة زوجها الصعبة. عندما يدخل مالون، يرى شخصية قوية مهيبة — قصيرة لكنها عريض جداً، بلحية سوداء وعيون حادة. كلمات تشالنجر الأولى تُحدّية وساخرة قليلاً.<br><br>
+                    <strong>ينتهي الفصل بسطر قوي:</strong> "دخلتُ باحثاً عن المغامرة. وجدتُها أب مما توقعتُ." هذا يعني أن مالون يدرك أن لقاء تشالنجر هو المغامرة — تبدأ هناك في المكتب، وليس في أمريكا الجنوبية.<br><br>
+                    <strong>وصف الشخصية — تشالنجر:</strong><br>
+                    • قصير لكنه عريض بشكل هائل<br>
+                    • لحية سوداء تنتشر على صدره<br>
+                    • عيون رمادية زرقاء حادة "تقيس كل ضعف"<br>
+                    • خط عدوان<br>
+                    • كلماته الأولى ساخرة — يختبر مالون فوراً<br>
+                    • محاط بالكتب والخرائط والأحافير والأوراق
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PART 2: QUESTIONS ==================== -->
+    <section class="section" id="questions">
+        <div class="section-header">
+            <h2>Part Two: Chapter Summary Questions</h2>
+            <div class="arabic-subtitle">الجزء الثاني: أسئلة ملخص الفصل</div>
+            <div class="divider"></div>
+        </div>
+
+        <!-- Q1 -->
+        <div class="question-card">
+            <div class="question-text"><span class="question-number">1</span> Explain how Gladys's idea of courage changes Malone's plans for his future.</div>
+            <div class="question-arabic">اربط كيف غيّرت فكرة جليدز عن الشجاعة خطط مالون لمستقبله.</div>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+            <div class="answer-content">
+                <div class="english-text">
+                    Gladys tells Malone that she loves a man who has done something brave — someone who has faced danger, traveled into the unknown, and proved he can act when it matters. She adds that true bravery comes from character, not from trying to impress others. These words change Malone's entire outlook. He leaves her house disappointed but also excited. London suddenly seems too safe, and he begins to seek a challenge that will give his life purpose.
+                </div>
+                <div class="arabic-text">أخبرت جليدز مالون أنها تحب رجلاً فعل شيئاً شجاعاً — شخصاً واجه الخطر، وسافر إلى المجهول، وأثبت أنه قادر على التصرف عندما يكون ذلك مهماً. وأضافت أن الشجاعة الحقيقية تأتي من الشخصية، وليس من محاولة إعجاب الآخرين. هذه الكلمات غيّرت نظرة مالون بالكامل. غادر منزلها محبطاً لكنه متحمساً أيضاً. بدت لندن فجأة آمنة جداً، وبدأ يبحث عن تحدي يمنح حياته هدفاً.</div>
+            </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="question-card">
+            <div class="question-text"><span class="question-number">2</span> Why does Malone ask Mr McArdle to give him a dangerous assignment?</div>
+            <div class="question-arabic">لماذا يطلب مالون من السيد ماكاردل مهمة خطيرة؟</div>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+            <div class="answer-content">
+                <div class="english-text">
+                    Malone asks for a dangerous assignment because Gladys's rejection has awakened in him a desire for something more than routine life. She told him she wanted a man of courage, and her words made London seem "too safe." He wants a challenge that will test him and give his life a clearer purpose. He is not just trying to impress Gladys — he genuinely wants to prove himself and find meaning.
+                </div>
+                <div class="arabic-text">يطلب مالون مهمة خطيرة لأن رفض جليدز أيقظ فيه رغبة في شيء أكثر من الحياة الروتينية. أخبرته أنها تريد رجلاً شجاعاً، وجعلت كلماتها لندن تبدو "آمنة جداً." يريد تحدياً سيختبره ويمنح حياته هدفاً أوضح. ليس فقط لإعجاب جليدز — بل يريد حقاً إثبات نفسه وإيجاد معنى.</div>
+            </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="question-card">
+            <div class="question-text"><span class="question-number">3</span> Explain why Malone writes to Professor Challenger as if he understands Challenger's scientific work.</div>
+            <div class="question-arabic">اربط لماذا يكتب مالون إلى البروفيسور تشالنجر وكأنه يفهم عمله العلمي.</div>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+            <div class="answer-content">
+                <div class="english-text">
+                    Malone knows that Challenger hates journalists. If he introduces himself honestly as a reporter, the interview will end before it begins. So he disguises himself as an admiring student who has a question about Challenger's work. He copies a complicated sentence from Challenger's scientific paper to make his letter seem authentic. This deception is a practical strategy to get past Challenger's defenses and into his study.
+                </div>
+                <div class="arabic-text">يعرف مالون أن تشالنجر يكره الصحفيين. إذا قدّم نفسه بصدق كصحفي، فستنتهي المقابلة قبل أن تبدأ. لذلك يتظاهر بأنه طالب معجب لديه سؤال عن عمل تشالنجر. ينسخ جملة معقدة من ورقة تشالنجر العلمية ليبدو رسالته أصيلة. هذا الخداع استراتيجية عملية لتجاوز دفاعات تشالنجر والدخول إلى مكتبه.</div>
+            </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="question-card">
+            <div class="question-text"><span class="question-number">4</span> Analyze what Mr McArdle's reaction to Malone's request reveals about Malone's attitude to danger.</div>
+            <div class="question-arabic">حلل ما يكشفه رد فعل ماكاردل عن طلب مالون حول موقف مالون من الخطر.</div>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+            <div class="answer-content">
+                <div class="english-text">
+                    When Malone asks for a dangerous assignment, McArdle pushes his glasses up and stares at him, then says, "You want danger? Most sensible people want to avoid it." This reaction reveals that Malone's request is unusual and perhaps reckless. Most reporters want safe assignments, but Malone specifically seeks danger. McArdle's surprise shows that Malone's attitude to danger is exceptional — he runs toward it while others run away.
+                </div>
+                <div class="arabic-text">عندما يطلب مالون مهمة خطيرة، يرفع ماكاردل نظارته ويحدق فيه، ثم يقول: "تريد الخطر؟ معظم الناس العاقلين يريدون تجنبه." هذا الرد يُكشف أن طلب مالون غير عادي وربما متهور. معظم الصحفيين يريدون مهام آمنة، لكن مالون يبحث تحديداً عن الخطر. مفاجأة ماكاردل تُظهر أن موقف مالون من الخطر استثنائي — يركض نحوه بينما الآخرون يركضون بعيداً.</div>
+            </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="question-card">
+            <div class="question-text"><span class="question-number">5</span> How do Mrs Challenger's warning and Challenger's first appearance build suspense at the end of the chapter?</div>
+            <div class="question-arabic">كيف تبني تحذير السيدة تشالنجر ومظهر تشالنجر الأول التشويق في نهاية الفصل؟</div>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+            <div class="answer-content">
+                <div class="english-text">
+                    Mrs. Challenger warns Malone that her husband is "a perfectly impossible person" and advises him not to argue too long if George becomes angry. This makes the reader expect a difficult and possibly violent encounter. When Malone enters, he sees Challenger as a powerful, intimidating figure with a black beard and sharp eyes. Challenger's first words are mocking: "You are the young man who has difficulty understanding plain science?" The combination of the warning and Challenger's aggressive appearance creates suspense — the reader wonders what will happen next.
+                </div>
+                <div class="arabic-text">تحذّر السيدة تشالنجر مالون بأن زوجها "شخص مستحيل تماماً" وتنصحه بعدم الجدال طويلاً إذا غضب جورج. هذا يجعل القارئ يتوقع لقاءً صعباً وربما عنيفاً. عندما يدخل مالون، يرى تشالنجر كشخصية قوية مهيبة بلحية سوداء وعيون حادة. كلمات تشالنجر الأولى ساخرة: "أنت الشاب الذي يجد صعوبة في فهم العلم البسيط؟" الجمع بين التحذير ومظهر تشالنجر العدواني يبني التشويق — يتساءل القارئ ما سيحدث بعد ذلك.</div>
+            </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="question-card">
+            <div class="question-text"><span class="question-number">6</span> Evaluate Malone's decision to use deception in order to get an interview with Challenger. Was his method acceptable? Give reasons.</div>
+            <div class="question-arabic">قرّر قرار مالون باستخدام الخداع للحصول على مقابلة مع تشالنجر. هل كانت طريقته مقبولة؟ أعطِ أسباباً.</div>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+            <div class="answer-content">
+                <div class="english-text">
+                    Malone's deception is understandable but not entirely ethical. On one hand, he needed a creative solution because Challenger is openly hostile toward journalists. Without deception, Malone would never have gotten the interview. On the other hand, lying about his identity is dishonest. However, Malone's intention was not to harm anyone — he simply wanted the truth about Challenger's claims. The method was practical but morally questionable.
+                </div>
+                <div class="arabic-text">خداع مالون مفهوم لكنه غير أخلاقي تماماً. من ناحية، كان يحتاج إلى حل إبداعي لأن تشالنجر معادي بشكل علني للصحفيين. بدون خداع، لن يحصل مالون على المقابلة أبداً. من ناحية أخرى، الكذب حول هويته غير صادق. لكن نية مالون لم تكن إيذاء أحد — أراد فقط الحقيقة حول ادعاءات تشالنجر. الطريقة كانت عملية لكنها مشكوك فيها أخلاقياً.</div>
+            </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="question-card">
+            <div class="question-text"><span class="question-number">7</span> Evaluate Malone's desire for adventure at this stage. Does it show maturity, impulsiveness, or both? Explain.</div>
+            <div class="question-arabic">قرّر رغبة مالون في المغامرة في هذه المرحلة. هل تُظهر نضجاً أو تهوراً أو كلاهما؟ اشرح.</div>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+            <div class="answer-content">
+                <div class="english-text">
+                    Malone's desire for adventure shows both maturity and impulsiveness. It is mature because he genuinely wants to find purpose and meaning in his life, not just to impress Gladys. He asks himself what kind of man he wants to become. However, it is also impulsive because he rushes to McArdle the very next evening, uses deception to trick Challenger, and seems driven by emotion rather than careful planning. He has not thought through the real dangers he might face.
+                </div>
+                <div class="arabic-text">رغبة مالون في المغامرة تُظهر نضجاً وتهوراً معاً. إنها ناضجة لأنه يريد حقاً إيجاد هدف ومعنى في حياته، وليس فقط لإعجاب جليدز. يسأل نفسه أي نوع من الرجال يريد أن يصبح. لكنها أيضاً متسرعة لأنه يركض إلى ماكاردل في المساء التالي، يستخدم الخداع لخداع تشالنجر، ويبدو مدفوعاً بالعاطفة بدلاً من التخطيط الدقيق. لم يفكر في المخاطر الحقيقية التي قد يواجهها.</div>
+            </div>
+        </div>
+
+        <!-- JRE Q1 -->
+        <div class="question-card" style="border-top: 4px solid var(--info);">
+            <div class="question-text"><span class="question-number">JRE 1</span> Is Gladys a positive influence on Malone at the beginning of the story? (Justify, Reasoning & Evidence)</div>
+            <div class="question-arabic">هل جليدز تأثير إيجابي على مالون في بداية القصة؟ (التبرير والمنطق والدليل)</div>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+            <div class="answer-content">
+                <div class="jre-grid">
+                    <div class="jre-item jre-justify">
+                        <h4>Justify (الحكم)</h4>
+                        <p><strong>Yes</strong>, Gladys is a positive influence on Malone.</p>
+                        <p style="font-family:'Cairo';direction:rtl;">نعم، جليدز تأثير إيجابي على مالون.</p>
+                    </div>
+                    <div class="jre-item jre-reasoning">
+                        <h4>Reasoning (التبرير)</h4>
+                        <p>Gladys does not simply reject Malone — she gives him a deeper understanding of what true courage means. She tells him that real bravery comes from character, not from trying to impress others. This pushes Malone to examine his own life and seek genuine purpose.</p>
+                        <p style="font-family:'Cairo';direction:rtl;">جليدز لا ترفض مالون فحسب — تعطيه فهماً أعمق لما تعنيه الشجاعة الحقيقية. تخبره أن الشجاعة الحقيقية تأتي من الشخصية، وليس من محاولة إعجاب الآخرين.</p>
+                    </div>
+                    <div class="jre-item jre-evidence">
+                        <h4>Evidence (الدليل)</h4>
+                        <p>1. "I love a man who has done something brave."<br>2. "If a man is truly brave, he does not act just to impress someone else."<br>3. Malone's reaction: "I left her house feeling disappointed, but also strangely excited."</p>
+                        <p style="font-family:'Cairo';direction:rtl;">1. "أُحب رجلاً فعل شيئاً شجاعاً"<br>2. "إذا كان الرجل شجاعاً حقاً، فلن يتصرف فقط لإعجاب شخص آخر"<br>3. رد فعل مالون: "شعرتُ بخيبة أمل، لكنني شعرتُ أيضاً بحماس غريب."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- JRE Q2 -->
+        <div class="question-card" style="border-top: 4px solid var(--info);">
+            <div class="question-text"><span class="question-number">JRE 2</span> Is Malone truly ready for the kind of adventure he is seeking by the end of this chapter? (Justify, Reasoning & Evidence)</div>
+            <div class="question-arabic">هل مالون جاهز حقاً لنوع المغامرة التي يبحث عنها في نهاية هذا الفصل؟</div>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+            <div class="answer-content">
+                <div class="jre-grid">
+                    <div class="jre-item jre-justify">
+                        <h4>Justify (الحكم)</h4>
+                        <p><strong>No</strong>, Malone is not truly ready. He is eager and determined, but not yet prepared for the real challenges he will face.</p>
+                        <p style="font-family:'Cairo';direction:rtl;">لا، مالون غير جاهز حقاً. هو حماسي وعازم، لكنه غير مستعد للتحديات الحقيقية التي سيواجهها.</p>
+                    </div>
+                    <div class="jre-item jre-reasoning">
+                        <h4>Reasoning (التبرير)</h4>
+                        <p>Malone shows enthusiasm and bravery in seeking the assignment, but his approach reveals inexperience. He relies on deception to get the interview. His reaction to Challenger's intimidating appearance suggests he romanticizes danger without fully understanding it.</p>
+                        <p style="font-family:'Cairo';direction:rtl;">يُظهر مالون حماساً وشجاعة في طلب المهمة، لكن نهجه يُظهر انعدام الخبرة. يعتمد على الخداع للحصول على المقابلة. رد فعله على المظهر المُرعب لتشالنجر يُشير إلى أنه يُromanticize الخطر دون فهمه بالكامل.</p>
+                    </div>
+                    <div class="jre-item jre-evidence">
+                        <h4>Evidence (الدليل)</h4>
+                        <p>1. "I pretended to be a young student."<br>2. Henry warns: "You are taking a risk."<br>3. "I had entered looking for adventure. I had found it sooner than I expected."</p>
+                        <p style="font-family:'Cairo';direction:rtl;">1. "تظاهرتُ بأنني طالب شاب"<br>2. يحذره هنري: "أنت تاخذ خطر"<br>3. "دخلتُ باحثاً عن المغامرة. وجدتُها أب مما توقعتُ."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PART 3: GLOSSARY ==================== -->
+    <section class="section-full" id="glossary" style="background: linear-gradient(135deg, #f0f7ff, #f8f9fa);">
+        <div style="max-width:1200px;margin:0 auto;">
+            <div class="section-header">
+                <h2>Part Three: Glossary of Terms</h2>
+                <div class="arabic-subtitle">الجزء الثالث: قاموس المصطلحات</div>
+                <div class="divider"></div>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>English Term</th>
+                            <th>الترجمة العربية</th>
+                            <th>Simple English Meaning</th>
+                            <th>المعنى بالعربية</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="term-en">Reporter</td><td class="term-ar">مراسل / صحفي</td><td>A person who writes news stories for a newspaper</td><td class="term-ar">الشخص الذي يكتب قصص إخبارية لصحيفة</td></tr>
+                        <tr><td class="term-en">Editor</td><td class="term-ar">محرر</td><td>The person in charge of a newspaper</td><td class="term-ar">الشخص المسؤول عن صحيفة</td></tr>
+                        <tr><td class="term-en">Assignment</td><td class="term-ar">مهمة / تكليف</td><td>A job or task given to a reporter</td><td class="term-ar">وظيفة أو مهمة تُكلف للصحفي</td></tr>
+                        <tr><td class="term-en">Zoologist</td><td class="term-ar">عالم حيوان</td><td>A scientist who studies animals</td><td class="term-ar">عالم يدرس الحيوانات</td></tr>
+                        <tr><td class="term-en">Interview</td><td class="term-ar">مقابلة</td><td>A meeting where someone is asked questions</td><td class="term-ar">لقاء يُسأل فيه شخص أسئلة</td></tr>
+                        <tr><td class="term-en">Deception</td><td class="term-ar">خداع / تضليل</td><td>Making someone believe something untrue</td><td class="term-ar">جعل شخص يؤمن بشيء ليس حقيقياً</td></tr>
+                        <tr><td class="term-en">Evolution</td><td class="term-ar">تطور</td><td>How living things change over time</td><td class="term-ar">كيف تتغير الكائنات الحية بمرور الوقت</td></tr>
+                        <tr><td class="term-en">Fossil</td><td class="term-ar">حفورة</td><td>Remains of ancient life preserved in rock</td><td class="term-ar">بقايا كائنات قديمة محفوظة في الصخر</td></tr>
+                        <tr><td class="term-en">Evidence</td><td class="term-ar">دليل / أدلة</td><td>Information that helps prove something is true</td><td class="term-ar">معلومات تساعد في إثبات صحة شيء</td></tr>
+                        <tr><td class="term-en">Suspense</td><td class="term-ar">تشويق / إثارة</td><td>Excitement about what will happen next</td><td class="term-ar">حماس بشأن ما سيحدث بعد ذلك</td></tr>
+                        <tr><td class="term-en">Journalist</td><td class="term-ar">صحفي</td><td>A person who writes for newspapers</td><td class="term-ar">شخص يكتب للصحف</td></tr>
+                        <tr><td class="term-en">Reputation</td><td class="term-ar">سمعة</td><td>What people think about someone</td><td class="term-ar">ما يفكر فيه الناس عن شخص</td></tr>
+                        <tr><td class="term-en">Technical Language</td><td class="term-ar">لغة تقنية</td><td>Special words used in a specific field</td><td class="term-ar">كلمات خاصة تُستخدم في مجال محدد</td></tr>
+                        <tr><td class="term-en">Courage / Bravery</td><td class="term-ar">شجاعة</td><td>The ability to face fear without running away</td><td class="term-ar">القدرة على مواجهة الخوف دون الهروب</td></tr>
+                        <tr><td class="term-en">Character</td><td class="term-ar">شخصية / طبيعة</td><td>The qualities that make a person who they are</td><td class="term-ar">الصفات التي تجعل الشخص من هو</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PART 4: EXAMPLES ==================== -->
+    <section class="section" id="examples">
+        <div class="section-header">
+            <h2>Part Four: Practical Examples</h2>
+            <div class="arabic-subtitle">الجزء الرابع: أمثلة تطبيقية</div>
+            <div class="divider"></div>
+        </div>
+
+        <div class="exercise-box">
+            <h3>Example 1: Understanding "Courage" as Gladys Defines It</h3>
+            <p style="font-family:'Cairo';direction:rtl;color:var(--text-light);">مثال 1: فهم "الشجاعة" كما تُعرّفها جليدز</p>
+            
+            <div class="english-text" style="margin-top:1rem;">
+                <strong>Question:</strong> A firefighter runs into a burning building to save a child. Is this an example of the kind of courage Gladys admires? Explain why or why not.
+            </div>
+            <div class="arabic-text">
+                <strong>السؤال:</strong> إطفائي يركض إلى مبنى مشتعل لإنقاذ طفل. هل هذا مثال على نوع الشجاعة الذي تُعجب به جليدز؟ اشرح لماذا أو لماذا لا.
+            </div>
+
+            <div class="solution-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <p><strong>Step 1:</strong> Gladys says she loves "a man who has done something brave — someone who has faced danger, traveled into the unknown, and proved that he can act when it matters."</p>
+                    <p style="font-family:'Cairo';direction:rtl;">تقول جليدز إنها تحب "رجلاً فعل شيئاً شجاعاً — شخصاً واجه الخطر، وسافر إلى المجهول، وأثبت أنه قادر على التصرف عندما يكون ذلك مهماً."</p>
+                    <p>The firefighter faces danger (the fire) and acts when it matters (to save a life).</p>
+                    <p style="font-family:'Cairo';direction:rtl;">الإطفائي يواجه الخطر (الحريق) ويتصرف عندما يكون ذلك مهماً (لإنقاذ حياة).</p>
+                </div>
+            </div>
+            <div class="solution-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <p><strong>Step 2:</strong> Gladys also says true bravery "is part of his character." The firefighter does not run into the fire to impress someone — he does it because saving lives is part of who he is.</p>
+                    <p style="font-family:'Cairo';direction:rtl;">تقول جليدز أيضاً إن الشجاعة الحقيقية "جزء من شخصيته." الإطفائي لا يركض نحو النار لإبهار شخص — يفعل ذلك لأن إنقاذ الأرواح جزء من من هو.</p>
+                </div>
+            </div>
+            <div class="solution-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <p><strong>Step 3:</strong> Therefore, the firefighter demonstrates both aspects of Gladys's idea of courage: he faces real danger, and his bravery is part of his character.</p>
+                    <p style="font-family:'Cairo';direction:rtl;">لذلك، يُظهر الإطفائي كلا الجانبين من فكرة جليدز عن الشجاعة: يواجه خطر حقيقي، وشجاعته تأتي من شخصيته.</p>
+                </div>
+            </div>
+            <div class="final-answer">Final Answer: Yes, this is an example of the courage Gladys admires because the firefighter faces danger, acts when it matters, and his bravery is part of his character.</div>
+            <div class="final-answer ar">الإجابة النهائية: نعم، هذا مثال على شجاعة جليدز لأن الإطفائي يواجه الخطر، يتصرف عندما يكون ذلك مهماً، وشجاعته جزء من شخصيته.</div>
+        </div>
+
+        <div class="exercise-box">
+            <h3>Example 2: Understanding "Deception"</h3>
+            <p style="font-family:'Cairo';direction:rtl;color:var(--text-light);">مثال 2: فهم "الخداع"</p>
+            
+            <div class="english-text" style="margin-top:1rem;">
+                <strong>Question:</strong> Malone pretends to be a student to interview Challenger. Is there ever a situation where deception is acceptable? Think of a real-life example and explain.
+            </div>
+            <div class="arabic-text">
+                <strong>السؤال:</strong> يتظاهر مالون بأنه طالب لإجراء مقابلة مع تشالنجر. هل هناك وضع يكون فيه الخداع مقبولاً؟ فكر في مثال واقعي واشرحه.
+            </div>
+
+            <div class="solution-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <p><strong>Step 1:</strong> Deception is generally not encouraged, but there are situations where it may be justified. In Malone's case, he uses deception because Challenger openly rejects all journalists.</p>
+                    <p style="font-family:'Cairo';direction:rtl;">الخداع مرفوض عموماً، لكن هناك وضعيات قد يكون فيها مبرراً. في حالة مالون، يستخدم الخداع لأن تشالنجر يرفض جميع الصحفيين علنياً.</p>
+                </div>
+            </div>
+            <div class="solution-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <p><strong>Step 2:</strong> A real-life example: A detective may use a false identity to catch a criminal. The deception serves a greater purpose — protecting society.</p>
+                    <p style="font-family:'Cairo';direction:rtl;">مثال واقعي: المحقق قد يستخدم هوية زائفة ل catch مجرم. الخداع يخدم هدفاً أكبر — حماية المجتمع.</p>
+                </div>
+            </div>
+            <div class="solution-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <p><strong>Step 3:</strong> However, deception becomes unacceptable when it is used to harm others or for selfish gain without a just cause.</p>
+                    <p style="font-family:'Cairo';direction:rtl;">لكن الخداع يصبح غير مقبول عندما يُستخدم لإيذاء الآخرين أو لتحقيق مصلحة ذاتية دون سبب مشروع.</p>
+                </div>
+            </div>
+            <div class="final-answer">Final Answer: Deception can be acceptable when it serves a greater good and no other option is available, but it is generally discouraged.</div>
+            <div class="final-answer ar">الإجابة النهائية: يمكن أن يكون الخداع مقبولاً عندما يخدم مصلحة أكبر ولا تتوفر خيارات أخرى، لكنه مرفوض عموماً.</div>
+        </div>
+    </section>
+
+    <!-- ==================== PART 5: EXERCISES ==================== -->
+    <section class="section-full" id="exercises" style="background: linear-gradient(135deg, #f0faf4, #f8f9fa);">
+        <div style="max-width:1200px;margin:0 auto;">
+            <div class="section-header">
+                <h2>Part Five: Exercises</h2>
+                <div class="arabic-subtitle">الجزء الخامس: التمارين</div>
+                <div class="divider"></div>
+            </div>
+
+            <!-- MCQ Section -->
+            <div class="card" style="margin-bottom:3rem;">
+                <div class="card-header">
+                    <div class="card-icon blue">📝</div>
+                    <div><h3>Multiple Choice Questions</h3><div class="arabic-label">أسئلة الاختيار من متعدد</div></div>
+                </div>
+
+                <!-- MCQ 1 -->
+                <div class="question-card">
+                    <div class="question-text"><span class="question-number">1</span> Edward Malone works as a _______ at the Daily Gazette in London.</div>
+                    <div class="question-arabic">يعمل إدوارد مالون كـ _______ في صحيفة ديلي غازيت في لندن.</div>
+                    <div class="mcq-options">
+                        <div class="mcq-option" onclick="checkMCQ(this, 'B')"><div class="mcq-letter">A</div><div class="mcq-option-text"><div class="mcq-option-en">Professor</div><div class="mcq-option-ar">بروفيسور</div></div></div>
+                        <div class="mcq-option" onclick="checkMCQ(this, 'B')"><div class="mcq-letter">B</div><div class="mcq-option-text"><div class="mcq-option-en">Reporter</div><div class="mcq-option-ar">مراسل / صحفي</div></div></div>
+                        <div class="mcq-option" onclick="checkMCQ(this, 'B')"><div class="mcq-letter">C</div><div class="mcq-option-text"><div class="mcq-option-en">Scientist</div><div class="mcq-option-ar">عالم</div></div></div>
+                        <div class="mcq-option" onclick="checkMCQ(this, 'B')"><div class="mcq-letter">D</div><div class="mcq-option-text"><div class="mcq-option-en">Doctor</div><div class="mcq-option-ar">طبيب</div></div></div>
+                    </div>
+                    <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+                    <div class="answer-content">
+                        <div class="english-text"><strong>Correct Answer: B) Reporter</strong><br>The text states: "I was a young reporter on the Daily Gazette in London."</div>
+                        <div class="arabic-text"><strong>الإجابة الصحيحة: ب) مراسل / صحفي</strong><br>يُنص النص على: "كنتُ شاباً يعمل صحفياً في صحيفة ديلي غازيت في لندن."</div>
+                    </div>
+                </div>
+
+                <!-- MCQ 2 -->
+                <div class="question-card">
+                    <div class="question-text"><span class="question-number">2</span> What does Gladys say she wants in a man?</div>
+                    <div class="question-arabic">ماذا تقول جليدز إنها تريد في رجل؟</div>
+                    <div class="mcq-options">
+                        <div class="mcq-option" onclick="checkMCQ(this, 'B')"><div class="mcq-letter">A</div><div class="mcq-option-text"><div class="mcq-option-en">A rich man with a good house</div><div class="mcq-option-ar">رجلاً غنياً بمنزل جيد</div></div></div>
+                        <div class="mcq-option" onclick="checkMCQ(this, 'B')"><div class="mcq-letter">B</div><div class="mcq-option-text"><div class="mcq-option-en">A man who has done something brave</div><div class="mcq-option-ar">رجلاً فعل شيئاً شجاعاً</div></div></div>
+                        <div class="mcq-option" onclick="checkMCQ(this, 'B')"><div class="mcq-letter">C</div><div class="mcq-option-text"><div class="mcq-option-en">A famous scientist</div><div class="mcq-option-ar">عالماً مشهوراً</div></div></div>
+                        <div class="mcq-option" onclick="checkMCQ(this, 'B')"><div class="mcq-letter">D</div><div class="mcq-option-text"><div class="mcq-option-en">A kind and gentle man</div><div class="mcq-option-ar">رجلاً طيباً وظريفاً</div></div></div>
+                    </div>
+                    <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+                    <div class="answer-content">
+                        <div class="english-text"><strong>Correct Answer: B)</strong> Gladys says: "I love a man who has done something brave."</div>
+                        <div class="arabic-text"><strong>الإجابة الصحيحة: ب)</strong> تقول جليدز: "أُحب رجلاً فعل شيئاً شجاعاً."</div>
+                    </div>
+                </div>
+
+                <!-- MCQ 3 -->
+                <div class="question-card">
+                    <div class="question-text"><span class="question-number">3</span> What is Professor Challenger's profession?</div>
+                    <div class="question-arabic">ما هي مهنة البروفيسور تشالنجر؟</div>
+                    <div class="mcq-options">
+                        <div class="mcq-option" onclick="checkMCQ(this, 'B')"><div class="mcq-letter">A</div><div class="mcq-option-text"><div class="mcq-option-en">A journalist</div><div class="mcq-option-ar">صحفي</div></div></div>
+                        <div class="mcq-option" onclick="checkMCQ(this, 'B')"><div class="mcq-letter">B</div><div class="mcq-option-text"><div class="mcq-option-en">A zoologist</div><div class="mcq-option-ar">عالم حيوان</div></div></div>
+                        <div class="mcq-option" onclick="checkMCQ(this, 'B')"><div class="mcq-letter">C</div><div class="mcq-option-text"><div class="mcq-option-en">A lawyer</div><div class="mcq-option-ar">محامي</div></div></div>
+                        <div class="mcq-option" onclick="checkMCQ(this, 'B')"><div class="mcq-letter">D</div><div class="mcq-option-text"><div class="mcq-option-en">A politician</div><div class="mcq-option-ar">سياسي</div></div></div>
+                    </div>
+                    <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+                    <div class="answer-content">
+                        <div class="english-text"><strong>Correct Answer: B) A zoologist</strong><br>The text states: "Challenger was a famous zoologist."</div>
+                        <div class="arabic-text"><strong>الإجابة الصحيحة: ب) عالم حيوان</strong><br>يُنص النص على: "كان تشالنجر عالماً في علم الحيوان مشهوراً."</div>
+                    </div>
+                </div>
+
+                <!-- MCQ 4 -->
+                <div class="question-card">
+                    <div class="question-text"><span class="question-number">4</span> Why does Malone write the letter pretending to be a student?</div>
+                    <div class="question-arabic">لماذا يكتب مالون الرسالة متظاهراً بأنه طالب؟</div>
+                    <div class="mcq-options">
+                        <div class="mcq-option" onclick="checkMCQ(this, 'C')"><div class="mcq-letter">A</div><div class="mcq-option-text"><div class="mcq-option-en">He wants to become a scientist</div><div class="mcq-option-ar">يريد أن يصبح عالماً</div></div></div>
+                        <div class="mcq-option" onclick="checkMCQ(this, 'C')"><div class="mcq-letter">B</div><div class="mcq-option-text"><div class="mcq-option-en">He admires Challenger's work</div><div class="mcq-option-ar">يُعجب بعمل تشالنجر</div></div></div>
+                        <div class="mcq-option" onclick="checkMCQ(this, 'C')"><div class="mcq-letter">C</div><div class="mcq-option-text"><div class="mcq-option-en">He knows Challenger hates journalists</div><div class="mcq-option-ar">يعرف أن تشالنجر يكره الصحفيين</div></div></div>
+                        <div class="mcq-option" onclick="checkMCQ(this, 'C')"><div class="mcq-letter">D</div><div class="mcq-option-text"><div class="mcq-option-en">He wants to travel to South America</div><div class="mcq-option-ar">يريد السفر إلى أمريكا الجنوبية</div></div></div>
+                    </div>
+                    <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+                    <div class="answer-content">
+                        <div class="english-text"><strong>Correct Answer: C)</strong> The text states: "Challenger hated journalists. If I arrived honestly and said I worked for the Gazette, the interview would probably end before it began."</div>
+                        <div class="arabic-text"><strong>الإجابة الصحيحة: ج)</strong> يُنص النص على: "كان تشالنجر يكره الصحفيين. إذا ذهبتُ بصراحة وقلتُ أنني أعمل في الـ غازيت، فربما تنتهي المقابلة قبل أن تبدأ."</div>
+                    </div>
+                </div>
+
+                <!-- MCQ 5 -->
+                <div class="question-card">
+                    <div class="question-text"><span class="question-number">5</span> What does Challenger's first appearance suggest about his personality?</div>
+                    <div class="question-arabic">ماذا يُشير مظهر تشالنجر الأول عن شخصيته؟</div>
+                    <div class="mcq-options">
+                        <div class="mcq-option" onclick="checkMCQ(this, 'C')"><div class="mcq-letter">A</div><div class="mcq-option-text"><div class="mcq-option-en">He is shy and quiet</div><div class="mcq-option-ar">خجول وهادئ</div></div></div>
+                        <div class="mcq-option" onclick="checkMCQ(this, 'C')"><div class="mcq-letter">B</div><div class="mcq-option-text"><div class="mcq-option-en">He is friendly and welcoming</div><div class="mcq-option-ar">ودود ومرحب</div></div></div>
+                        <div class="mcq-option" onclick="checkMCQ(this, 'C')"><div class="mcq-letter">C</div><div class="mcq-option-text"><div class="mcq-option-en">He is powerful and intimidating</div><div class="mcq-option-ar">قوي ومرعب</div></div></div>
+                        <div class="mcq-option" onclick="checkMCQ(this, 'C')"><div class="mcq-letter">D</div><div class="mcq-option-text"><div class="mcq-option-en">He is young and energetic</div><div class="mcq-option-ar">شاب ونشيط</div></div></div>
+                    </div>
+                    <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+                    <div class="answer-content">
+                        <div class="english-text"><strong>Correct Answer: C) He is powerful and intimidating</strong><br>The text describes him as "enormously broad" with "sharp grey-blue eyes" that "seemed to measure every weakness in me."</div>
+                        <div class="arabic-text"><strong>الإجابة الصحيحة: ج) قوي ومرعب</strong><br>يصفه النص بأنه "عريض بشكل هائل" بعيون "رمادية زرقاء حادة" "تقييم كل ضعف فيّ."</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- True/False Section -->
+            <div class="card" style="margin-bottom:3rem;">
+                <div class="card-header">
+                    <div class="card-icon green">✅</div>
+                    <div><h3>True or False</h3><div class="arabic-label">صحيح أم خطأ</div></div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-text"><span class="question-number">1</span> Malone is 25 years old when the story begins.</div>
+                    <div class="question-arabic">مالون في الخامسة والعشرين من عمره عندما تبدأ القصة.</div>
+                    <div class="tf-buttons">
+                        <button class="tf-btn true-btn" onclick="checkTF(this, false)">TRUE ✓</button>
+                        <button class="tf-btn false-btn" onclick="checkTF(this, false)">FALSE ✗</button>
+                    </div>
+                    <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+                    <div class="answer-content">
+                        <div class="english-text"><strong>False.</strong> Malone states: "I was twenty-three."</div>
+                        <div class="arabic-text"><strong>خطأ.</strong> يقول مالون: "كنتُ في الثالثة والعشرين من عمري."</div>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-text"><span class="question-number">2</span> Gladys laughs at Malone when he proposes to her.</div>
+                    <div class="question-arabic">تضحك جليدز على مالون عندما يطلب منها الزواج.</div>
+                    <div class="tf-buttons">
+                        <button class="tf-btn true-btn" onclick="checkTF(this, false)">TRUE ✓</button>
+                        <button class="tf-btn false-btn" onclick="checkTF(this, false)">FALSE ✗</button>
+                    </div>
+                    <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+                    <div class="answer-content">
+                        <div class="english-text"><strong>False.</strong> The text states: "She did not laugh at me or become angry."</div>
+                        <div class="arabic-text"><strong>خطأ.</strong> يُنص النص على: "لم تضحك عليّ أو تغضب."</div>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-text"><span class="question-number">3</span> Mr McArdle is surprised when Malone asks for a dangerous assignment.</div>
+                    <div class="question-arabic">يتفاجأ السيد ماكاردل عندما يطلب مالون مهمة خطيرة.</div>
+                    <div class="tf-buttons">
+                        <button class="tf-btn true-btn" onclick="checkTF(this, true)">TRUE ✓</button>
+                        <button class="tf-btn false-btn" onclick="checkTF(this, true)">FALSE ✗</button>
+                    </div>
+                    <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+                    <div class="answer-content">
+                        <div class="english-text"><strong>True.</strong> McArdle pushes his glasses up, stares at Malone, and says: "You want danger? Most sensible people want to avoid it."</div>
+                        <div class="arabic-text"><strong>صحيح.</strong> يرفع ماكاردل نظارته ويحدق في مالون ويقول: "تريد الخطر؟ معظم الناس العاقلين يريدون تجنبه."</div>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-text"><span class="question-number">4</span> Challenger returned with clear photographs and detailed evidence.</div>
+                    <div class="question-arabic">عاد تشالنجر بصور واضحة وأدلة تفصيلية.</div>
+                    <div class="tf-buttons">
+                        <button class="tf-btn true-btn" onclick="checkTF(this, false)">TRUE ✓</button>
+                        <button class="tf-btn false-btn" onclick="checkTF(this, false)">FALSE ✗</button>
+                    </div>
+                    <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+                    <div class="answer-content">
+                        <div class="english-text"><strong>False.</strong> The text states he had "damaged photographs, strange sketches, and a few pieces of evidence."</div>
+                        <div class="arabic-text"><strong>خطأ.</strong> يُنص النص على أنه كان لديه "صور مُتلفة، رسومات غريبة، وبعض الأدلة."</div>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-text"><span class="question-number">5</span> Mrs. Challenger warns Malone not to argue with her husband if he becomes angry.</div>
+                    <div class="question-arabic">تحذّر السيدة تشالنجر مالون بعدم الجدال مع زوجها إذا غضب.</div>
+                    <div class="tf-buttons">
+                        <button class="tf-btn true-btn" onclick="checkTF(this, true)">TRUE ✓</button>
+                        <button class="tf-btn false-btn" onclick="checkTF(this, true)">FALSE ✗</button>
+                    </div>
+                    <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+                    <div class="answer-content">
+                        <div class="english-text"><strong>True.</strong> "She lowered her voice. 'Then I should warn you. George is a perfectly impossible person. If he becomes angry, do not argue too long.'"</div>
+                        <div class="arabic-text"><strong>صحيح.</strong> "خفضت صوتها. 'إذن يجب أن أُحذرك. جورج شخص مستحيل تماماً. إذا غضب، لا تجادل طويلاً.'"</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fill in the Blank Section -->
+            <div class="card" style="margin-bottom:3rem;">
+                <div class="card-header">
+                    <div class="card-icon orange">✏️</div>
+                    <div><h3>Complete the Sentence</h3><div class="arabic-label">أكمل الجملة</div></div>
+                </div>
+
+                <div class="fill-blank">
+                    <div class="fill-blank-text">1. Edward Malone works as a <input type="text" class="blank-input" placeholder="_______" oninput="checkBlank(this, 'reporter')"> on the Daily Gazette.</div>
+                    <div class="fill-hint">يعمل إدوارد مالون كـ _______ في صحيفة ديلي غازيت.</div>
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-blank-text">2. Gladys tells Malone she loves a man who has done something <input type="text" class="blank-input" placeholder="_______" oninput="checkBlank(this, 'brave')">.</div>
+                    <div class="fill-hint">تقول جليدز إنها تحب رجلاً فعل شيئاً _______.</div>
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-blank-text">3. Professor Challenger is a famous <input type="text" class="blank-input" placeholder="_______" oninput="checkBlank(this, 'zoologist')">.</div>
+                    <div class="fill-hint">البروفيسور تشالنجر عالم _______ مشهور.</div>
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-blank-text">4. Malone pretends to be a young <input type="text" class="blank-input" placeholder="_______" oninput="checkBlank(this, 'student')"> in his letter.</div>
+                    <div class="fill-hint">يتظاهر مالون بأنه _______ في رسالته.</div>
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-blank-text">5. Challenger's handwriting looked as <input type="text" class="blank-input" placeholder="_______" oninput="checkBlank(this, 'aggressive')"> as the man himself.</div>
+                    <div class="fill-hint">بدا خط تشالنجر _______ كما الرجل نفسه.</div>
+                </div>
+            </div>
+
+            <!-- Matching Section -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon blue">🔗</div>
+                    <div><h3>Matching</h3><div class="arabic-label">طابق بين الشخص ودوره</div></div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>#</th><th>Person</th><th>Person (Arabic)</th><th>Role</th><th>الدور بالعربية</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td class="term-en">Edward Malone</td><td class="term-ar">إدوارد مالون</td><td>Young reporter at the Daily Gazette</td><td class="term-ar">المراسل الشاب في صحيفة ديلي غازيت</td></tr>
+                            <tr><td>2</td><td class="term-en">Gladys Hungerton</td><td class="term-ar">جليدز هنجرتون</td><td>A woman who values courage in men</td><td class="term-ar">امرأة تُقدّر الشجاعة في الرجال</td></tr>
+                            <tr><td>3</td><td class="term-en">Mr McArdle</td><td class="term-ar">السيد ماكاردل</td><td>Malone's editor at the Gazette</td><td class="term-ar">محرر مالون في الـ غازيت</td></tr>
+                            <tr><td>4</td><td class="term-en">Professor Challenger</td><td class="term-ar">البروفيسور تشالنجر</td><td>Famous zoologist from South America</td><td class="term-ar">عالم حيوان مشهور من أمريكا الجنوبية</td></tr>
+                            <tr><td>5</td><td class="term-en">Austin</td><td class="term-ar">أوستن</td><td>A quiet servant at Challenger's house</td><td class="term-ar">خادم هادئ في منزل تشالنجر</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button class="answer-toggle" onclick="toggleAnswer(this)" style="margin-top:1rem;">Show Answer ▼</button>
+                <div class="answer-content">
+                    <div class="english-text"><strong>Correct Matching:</strong> 1→E (Young reporter), 2→D (Woman who values courage), 3→C (Editor), 4→A (Famous zoologist), 5→B (Quiet servant)</div>
+                    <div class="arabic-text"><strong>المطابقة الصحيحة:</strong> 1←هـ (المراسل الشاب)، 2←د (امرأة تُقدّر الشجاعة)، 3←ج (المحرر)، 4←أ (عالم حيوان مشهور)، 5←ب (خادم هادئ)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PART 6: ACTIVITIES ==================== -->
+    <section class="section" id="activities">
+        <div class="section-header">
+            <h2>Part Six: Educational Activities</h2>
+            <div class="arabic-subtitle">الجزء السادس: أنشطة تعليمية</div>
+            <div class="divider"></div>
+        </div>
+
+        <!-- Activity 1: Vocabulary -->
+        <div class="activity-card">
+            <h3><span class="emoji">📚</span> Vocabulary Activity — نشاط المفردات</h3>
+            <p>Match each word with its correct definition.</p>
+            <p style="font-family:'Cairo';direction:rtl;">طابق بين كل كلمة وتعريفها الصحيح.</p>
+            <div class="table-wrapper" style="margin-top:1rem;">
+                <table>
+                    <thead><tr><th>Word</th><th>Definition</th></tr></thead>
+                    <tbody>
+                        <tr><td class="term-en">1. Zoologist</td><td>A) A meeting where someone is asked questions</td></tr>
+                        <tr><td class="term-en">2. Interview</td><td>B) The ability to face fear or danger</td></tr>
+                        <tr><td class="term-en">3. Courage</td><td>C) A scientist who studies animals</td></tr>
+                        <tr><td class="term-en">4. Evidence</td><td>D) Making someone believe something untrue</td></tr>
+                        <tr><td class="term-en">5. Deception</td><td>E) Information that helps prove something</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <button class="answer-toggle" onclick="toggleAnswer(this)" style="margin-top:1rem;">Show Answer ▼</button>
+            <div class="answer-content">
+                <div class="english-text"><strong>Answers:</strong> 1→C, 2→A, 3→B, 4→E, 5→D</div>
+                <div class="arabic-text"><strong>الإجابات:</strong> 1←ج (عالم حيوان)، 2←أ (مقابلة)، 3←ب (شجاعة)، 4←هـ (دليل)، 5←د (خداع)</div>
+            </div>
+        </div>
+
+        <!-- Activity 2: Think and Answer -->
+        <div class="activity-card">
+            <h3><span class="emoji">🤔</span> Think and Answer — فكر وأجب</h3>
+            <div class="english-text">
+                <strong>Question 1:</strong> If you were Malone, would you have used deception to get the interview? Why or why not?<br><br>
+                <strong>Question 2:</strong> Do you think Gladys was fair to Malone? Explain.<br><br>
+                <strong>Question 3:</strong> What would you do if someone like Challenger rejected you? Would you give up or try another way?
+            </div>
+            <div class="arabic-text">
+                <strong>السؤال 1:</strong> لو كنت مالون، هل كنت ستستخدم الخداع للحصول على المقابلة؟ لماذا أو لماذا لا؟<br><br>
+                <strong>السؤال 2:</strong> هل تعتقد أن جليدز كانت عادلة مع مالون؟ اشرح.<br><br>
+                <strong>السؤال 3:</strong> ماذا تفعل إذا رفضك شخص مثل تشالنجر؟ هل تستسلم أم تحاول طريقة أخرى؟
+            </div>
+        </div>
+
+        <!-- Activity 3: Case Study -->
+        <div class="case-study">
+            <h3>📖 Case Study — دراسة حالة</h3>
+            <div class="case-study-text">
+                A young journalist named Sarah wants to interview a famous celebrity who never gives interviews. She decides to attend a private event disguised as a staff member. She gets the interview, but when the celebrity finds out she lied about her identity, he is very angry and publishes a statement calling her dishonest.
+            </div>
+            <p style="font-family:'Cairo';direction:rtl;margin-bottom:1rem;">صحفية شابة تُدعى سارة تريد مقابلة مشهور عالمي لا يُ giving مقابلات أبداً. تقرر حضور حدث خاص متظاهرة بأنها عضو في الطاقم. تحصل على المقابلة، لكن عندما يكتشف المشهور أنها كذبت حول هويتها، يغضب جداً وينشر بياناً يصفها بأنها غير صادقة.</p>
+            
+            <div class="english-text">
+                <strong>Discussion Questions:</strong><br>
+                1. Was Sarah's method similar to Malone's? How?<br>
+                2. Do you think the celebrity's reaction was fair?<br>
+                3. What would you have done differently?
+            </div>
+            <div class="arabic-text">
+                <strong>أسئلة للنقاش:</strong><br>
+                1. هل كانت طريقة سارة مشابهة لطريقة مالون؟ كيف؟<br>
+                2. هل تعتقد أن رد فعل المشهور كان عادلاً؟<br>
+                3. ماذا كنت ستفعل بشكل مختلف؟
+            </div>
+        </div>
+
+        <!-- Activity 4: Quick Review -->
+        <div class="activity-card">
+            <h3><span class="emoji">⚡</span> Quick Review — مراجعة سريعة</h3>
+            <p>Check your understanding of the chapter by answering these questions:</p>
+            <p style="font-family:'Cairo';direction:rtl;">تحقق من فهمك للفصل بالإجابة على هذه الأسئلة:</p>
+            <ul class="review-list" style="margin-top:1rem;">
+                <li><div class="review-bullet"></div><div><strong>EN:</strong> Who is the narrator of the story? <strong>| AR:</strong> من الراوي في القصة؟ <br><strong>Answer:</strong> Edward Malone / إدوارد مالون</div></li>
+                <li><div class="review-bullet"></div><div><strong>EN:</strong> What is Malone's job? <strong>| AR:</strong> ما هي وظيفة مالون؟<br><strong>Answer:</strong> Reporter at the Daily Gazette / مراسل في صحيفة ديلي غازيت</div></li>
+                <li><div class="review-bullet"></div><div><strong>EN:</strong> What does Gladys want in a man? <strong>| AR:</strong> ماذا تريد جليدز في رجل؟<br><strong>Answer:</strong> A brave man of character / رجل شجاع ذو شخصية</div></li>
+                <li><div class="review-bullet"></div><div><strong>EN:</strong> What does Challenger claim to have found? <strong>| AR:</strong> ماذا يدّعي تشالنجر أنه وجد؟<br><strong>Answer:</strong> Unknown animals in South America / حيوانات مجهولة في أمريكا الجنوبية</div></li>
+                <li><div class="review-bullet"></div><div><strong>EN:</strong> How does Malone get the appointment? <strong>| AR:</strong> كيف يحصل مالون على الموعد؟<br><strong>Answer:</strong> By writing a deceptive letter pretending to be a student / بكتابة رسالة خداعية متظاهراً بأنه طالب</div></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ==================== PART 7: QUIZ ==================== -->
+    <section class="section-full" id="quiz" style="background: linear-gradient(135deg, #fef9f0, #f8f9fa);">
+        <div style="max-width:1200px;margin:0 auto;">
+            <div class="section-header">
+                <h2>Part Seven: Short Quiz</h2>
+                <div class="arabic-subtitle">الجزء السابع: اختبار قصير</div>
+                <div class="divider"></div>
+            </div>
+
+            <div id="quizContainer">
+                <!-- Quiz MCQs -->
+                <div class="card" style="margin-bottom:2rem;">
+                    <h3 style="color:var(--primary);margin-bottom:1rem;">📝 Multiple Choice Questions</h3>
+                    
+                    <div class="question-card" id="q1">
+                        <div class="question-text"><span class="question-number">1</span> How old is Malone at the beginning of the story?</div>
+                        <div class="question-arabic">كم عمر مالون في بداية القصة؟</div>
+                        <div class="mcq-options">
+                            <div class="mcq-option" onclick="quizMCQ('q1', this, 'B')"><div class="mcq-letter">A</div><div class="mcq-option-text">21 years old</div></div>
+                            <div class="mcq-option" onclick="quizMCQ('q1', this, 'B')"><div class="mcq-letter">B</div><div class="mcq-option-text">23 years old</div></div>
+                            <div class="mcq-option" onclick="quizMCQ('q1', this, 'B')"><div class="mcq-letter">C</div><div class="mcq-option-text">25 years old</div></div>
+                            <div class="mcq-option" onclick="quizMCQ('q1', this, 'B')"><div class="mcq-letter">D</div><div class="mcq-option-text">30 years old</div></div>
+                        </div>
+                    </div>
+
+                    <div class="question-card" id="q2">
+                        <div class="question-text"><span class="question-number">2</span> What newspaper does Malone work for?</div>
+                        <div class="question-arabic">في أي صحيفة يعمل مالون؟</div>
+                        <div class="mcq-options">
+                            <div class="mcq-option" onclick="quizMCQ('q2', this, 'C')"><div class="mcq-letter">A</div><div class="mcq-option-text">The Times</div></div>
+                            <div class="mcq-option" onclick="quizMCQ('q2', this, 'C')"><div class="mcq-letter">B</div><div class="mcq-option-text">The Guardian</div></div>
+                            <div class="mcq-option" onclick="quizMCQ('q2', this, 'C')"><div class="mcq-letter">C</div><div class="mcq-option-text">The Daily Gazette</div></div>
+                            <div class="mcq-option" onclick="quizMCQ('q2', this, 'C')"><div class="mcq-letter">D</div><div class="mcq-option-text">The Daily News</div></div>
+                        </div>
+                    </div>
+
+                    <div class="question-card" id="q3">
+                        <div class="question-text"><span class="question-number">3</span> Where did Challenger travel to?</div>
+                        <div class="question-arabic">أين سافر تشالنجر؟</div>
+                        <div class="mcq-options">
+                            <div class="mcq-option" onclick="quizMCQ('q3', this, 'A')"><div class="mcq-letter">A</div><div class="mcq-option-text">South America</div></div>
+                            <div class="mcq-option" onclick="quizMCQ('q3', this, 'A')"><div class="mcq-letter">B</div><div class="mcq-option-text">Africa</div></div>
+                            <div class="mcq-option" onclick="quizMCQ('q3', this, 'A')"><div class="mcq-letter">C</div><div class="mcq-option-text">Asia</div></div>
+                            <div class="mcq-option" onclick="quizMCQ('q3', this, 'A')"><div class="mcq-letter">D</div><div class="mcq-option-text">Australia</div></div>
+                        </div>
+                    </div>
+
+                    <div class="question-card" id="q4">
+                        <div class="question-text"><span class="question-number">4</span> What does Tarp Henry warn Malone about?</div>
+                        <div class="question-arabic">مما يحذر ترب هنري مالون؟</div>
+                        <div class="mcq-options">
+                            <div class="mcq-option" onclick="quizMCQ('q4', this, 'D')"><div class="mcq-letter">A</div><div class="mcq-option-text">The weather in South America</div></div>
+                            <div class="mcq-option" onclick="quizMCQ('q4', this, 'D')"><div class="mcq-letter">B</div><div class="mcq-option-text">Dangerous animals</div></div>
+                            <div class="mcq-option" onclick="quizMCQ('q4', this, 'D')"><div class="mcq-letter">C</div><div class="mcq-option-text">Other reporters</div></div>
+                            <div class="mcq-option" onclick="quizMCQ('q4', this, 'D')"><div class="mcq-letter">D</div><div class="mcq-option-text">Mentioning newspapers to Challenger</div></div>
+                        </div>
+                    </div>
+
+                    <div class="question-card" id="q5">
+                        <div class="question-text"><span class="question-number">5</span> What time is Malone's appointment with Challenger?</div>
+                        <div class="question-arabic">في أي موعد مالون مع تشالنجر؟</div>
+                        <div class="mcq-options">
+                            <div class="mcq-option" onclick="quizMCQ('q5', this, 'B')"><div class="mcq-letter">A</div><div class="mcq-option-text">9:00 AM</div></div>
+                            <div class="mcq-option" onclick="quizMCQ('q5', this, 'B')"><div class="mcq-letter">B</div><div class="mcq-option-text">11:00 AM</div></div>
+                            <div class="mcq-option" onclick="quizMCQ('q5', this, 'B')"><div class="mcq-letter">C</div><div class="mcq-option-text">2:00 PM</div></div>
+                            <div class="mcq-option" onclick="quizMCQ('q5', this, 'B')"><div class="mcq-letter">D</div><div class="mcq-option-text">4:00 PM</div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiz True/False -->
+                <div class="card" style="margin-bottom:2rem;">
+                    <h3 style="color:var(--primary);margin-bottom:1rem;">✅ True or False</h3>
+
+                    <div class="question-card" id="q6">
+                        <div class="question-text"><span class="question-number">6</span> Malone was a confident and experienced reporter.</div>
+                        <div class="question-arabic">كان مالون صحفياً واثقاً وذيا خبرة.</div>
+                        <div class="tf-buttons">
+                            <button class="tf-btn true-btn" onclick="quizTF('q6', this, false)">TRUE ✓</button>
+                            <button class="tf-btn false-btn" onclick="quizTF('q6', this, false)">FALSE ✗</button>
+                        </div>
+                    </div>
+
+                    <div class="question-card" id="q7">
+                        <div class="question-text"><span class="question-number">7</span> Gladys rejected Malone's proposal.</div>
+                        <div class="question-arabic">رفضت جليدز طلب مالون للزواج.</div>
+                        <div class="tf-buttons">
+                            <button class="tf-btn true-btn" onclick="quizTF('q7', this, true)">TRUE ✓</button>
+                            <button class="tf-btn false-btn" onclick="quizTF('q7', this, true)">FALSE ✗</button>
+                        </div>
+                    </div>
+
+                    <div class="question-card" id="q8">
+                        <div class="question-text"><span class="question-number">8</span> Challenger was happy to meet journalists.</div>
+                        <div class="question-arabic">كان تشالنجر سعيداً بلقاء الصحفيين.</div>
+                        <div class="tf-buttons">
+                            <button class="tf-btn true-btn" onclick="quizTF('q8', this, false)">TRUE ✓</button>
+                            <button class="tf-btn false-btn" onclick="quizTF('q8', this, false)">FALSE ✗</button>
+                        </div>
+                    </div>
+
+                    <div class="question-card" id="q9">
+                        <div class="question-text"><span class="question-number">9</span> Mrs. Challenger warned Malone about her husband's temper.</div>
+                        <div class="question-arabic">حذّرت السيدة تشالنجر مالون من طبيعة زوجها.</div>
+                        <div class="tf-buttons">
+                            <button class="tf-btn true-btn" onclick="quizTF('q9', this, true)">TRUE ✓</button>
+                            <button class="tf-btn false-btn" onclick="quizTF('q9', this, true)">FALSE ✗</button>
+                        </div>
+                    </div>
+
+                    <div class="question-card" id="q10">
+                        <div class="question-text"><span class="question-number">10</span> Challenger was tall and thin.</div>
+                        <div class="question-arabic">كان تشالنجر طويلاً ونحيلاً.</div>
+                        <div class="tf-buttons">
+                            <button class="tf-btn true-btn" onclick="quizTF('q10', this, false)">TRUE ✓</button>
+                            <button class="tf-btn false-btn" onclick="quizTF('q10', this, false)">FALSE ✗</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiz Short Answer -->
+                <div class="card">
+                    <h3 style="color:var(--primary);margin-bottom:1rem;">💬 Short Answer Questions</h3>
+
+                    <div class="question-card">
+                        <div class="question-text"><span class="question-number">11</span> Why did Gladys reject Malone?</div>
+                        <div class="question-arabic">لماذا رفضت جليدز مالون؟</div>
+                        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+                        <div class="answer-content">
+                            <div class="english-text"><strong>Answer:</strong> Gladys rejected Malone because she did not love him in the romantic way he hoped. She valued their friendship but wanted a man who had proven himself brave.</div>
+                            <div class="arabic-text"><strong>الإجابة:</strong> رفضت جليدز مالون لأنها لا تحبه بالطريقة الرومانسية التي يتمناها. أخبرته أنها تُقدّر صداقتها لكنها تريد رجلاً أثبت شجاعته.</div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-text"><span class="question-number">12</span> What evidence does Challenger have from South America?</div>
+                        <div class="question-arabic">ما الأدلة التي يمتلكها تشالنجر من أمريكا الجنوبية؟</div>
+                        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+                        <div class="answer-content">
+                            <div class="english-text"><strong>Answer:</strong> Challenger has damaged photographs, strange sketches, and a few pieces of evidence, but he will not reveal the exact place.</div>
+                            <div class="arabic-text"><strong>الإجابة:</strong> يمتلك تشالنجر صوراً مُتلفة، رسومات غريبة، وبعض الأدلة، لكنه يرفض الكشف عن المكان بالضبط.</div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-text"><span class="question-number">13</span> How does Malone describe Challenger's appearance?</div>
+                        <div class="question-arabic">كيف يصف مالون مظهر تشالنجر؟</div>
+                        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+                        <div class="answer-content">
+                            <div class="english-text"><strong>Answer:</strong> Malone describes Challenger as shorter than expected but enormously broad, with a black beard spread across his chest and sharp grey-blue eyes that seemed to measure every weakness.</div>
+                            <div class="arabic-text"><strong>الإجابة:</strong> يصفه مالون بأنه أقصر مما توقعت لكنه عريض بشكل هائل، بلحية سوداء تنتشر على صدره وعيون رمادية زرقاء حادة تبدو كأنها تقيس كل ضعف.</div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-text"><span class="question-number">14</span> What is the significance of the last line of the chapter?</div>
+                        <div class="question-arabic">ما أهمية السطر الأخير من الفصل؟</div>
+                        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+                        <div class="answer-content">
+                            <div class="english-text"><strong>Answer:</strong> The last line — "I had entered looking for adventure. I had found it sooner than I expected" — suggests that meeting Challenger is itself the beginning of Malone's adventure. It creates suspense and makes the reader eager to continue reading.</div>
+                            <div class="arabic-text"><strong>الإجابة:</strong> السطر الأخير — "دخلتُ باحثاً عن المغامرة. وجدتُها أب مما توقعتُ" — يُشير إلى أن لقاء تشالنجر هو نفسه بداية مغامرة مالون. يبني التشويق ويجعل القارئ حريصاً على الاستمرار في القراءة.</div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-text"><span class="question-number">15</span> What lesson does Gladys teach about true bravery?</div>
+                        <div class="question-arabic">ما الدرس الذي تُعلّمه جليدز عن الشجاعة الحقيقية؟</div>
+                        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+                        <div class="answer-content">
+                            <div class="english-text"><strong>Answer:</strong> Gladys teaches that true bravery is not about doing impressive things to gain approval. A truly brave person acts because courage is part of his character, not to impress someone else.</div>
+                            <div class="arabic-text"><strong>الإجابة:</strong> تُعلّم جليدز أن الشجاعة الحقيقية ليست في فعل أشياء مبهرة للحصول على موافقة. الشخص الشجاع الحقيقي يتصرف لأن الشجاعة جزء من شخصيته، وليس لإبهار شخص آخر.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Score Button -->
+            <div style="text-align:center;margin-top:2rem;">
+                <button class="btn btn-primary" onclick="calculateScore()" style="font-size:1.1rem;padding:1rem 3rem;">📊 Calculate Score — حساب النتيجة</button>
+            </div>
+            <div class="score-display" id="scoreDisplay" style="display:none;">
+                <div class="score-number" id="scoreNumber"></div>
+                <div class="score-label">out of 15 questions</div>
+                <div class="score-label" id="scoreArabic" style="font-family:'Cairo';margin-top:0.5rem;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PART 8: COMPREHENSIVE REVIEW ==================== -->
+    <section class="section" id="review">
+        <div class="section-header">
+            <h2>Part Eight: Comprehensive Review</h2>
+            <div class="arabic-subtitle">الجزء الثامن: مراجعة شاملة</div>
+            <div class="divider"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:2rem;">
+            <div class="card-header">
+                <div class="card-icon blue">🔑</div>
+                <div><h3>Key Concepts</h3><div class="arabic-label">المفاهيم الأساسية</div></div>
+            </div>
+            <ul class="review-list">
+                <li><div class="review-bullet"></div><div><strong>EN:</strong> The story is narrated in first person by Edward Malone, a young reporter. <strong>| AR:</strong> تُروى القصة من منظور الشخص الأول بواسطة إدوارد مالون، مراسل شاب.</div></li>
+                <li><div class="review-bullet"></div><div><strong>EN:</strong> Gladys rejects Malone's proposal but inspires him to seek adventure through courage. <strong>| AR:</strong> ترفض جليدز طلب مالون لكنها تلهمه للبحث عن المغامرة من خلال الشجاعة.</div></li>
+                <li><div class="review-bullet"></div><div><strong>EN:</strong> True bravery comes from character, not from trying to impress others. <strong>| AR:</strong> الشجاعة الحقيقية تأتي من الشخصية، وليس من محاولة إبهار الآخرين.</div></li>
+                <li><div class="review-bullet"></div><div><strong>EN:</strong> Professor Challenger is a brilliant but difficult zoologist who claims to have discovered unknown animals. <strong>| AR:</strong> البروفيسور تشالنجر عالم حيوان عبقري لكنه صعب المراس، يدّعي اكتشاف حيوانات مجهولة.</div></li>
+                <li><div class="review-bullet"></div><div><strong>EN:</strong> Malone uses deception to get past Challenger's hatred of journalists. <strong>| AR:</strong> يستخدم مالون الخداع لتجاوز كراهية تشالنجر للصحفيين.</div></li>
+            </ul>
+        </div>
+
+        <div class="card" style="margin-bottom:2rem;">
+            <div class="card-header">
+                <div class="card-icon orange">⚠️</div>
+                <div><h3>Common Mistakes</h3><div class="arabic-label">الأخطاء الشائعة</div></div>
+            </div>
+            <ul class="review-list">
+                <li><div class="review-bullet"></div><div><strong>EN:</strong> Confusing Malone's age (23, not 25). <strong>| AR:</strong> الخلط بين عمر مالون (23، وليس 25).</div></li>
+                <li><div class="review-bullet"></div><div><strong>EN:</strong> Thinking Challenger is a doctor — he is a zoologist. <strong>| AR:</strong> الاعتقاد بأن تشالنجر طبيب — هو عالم حيوان.</div></li>
+                <li><div class="review-bullet"></div><div><strong>EN:</strong> Gladys did not laugh at Malone — she was serious. <strong>| AR:</strong> لم تضحك جليدز على مالون — كانت جادة.</div></li>
+                <li><div class="review-bullet"></div><div><strong>EN:</strong> Challenger is described as short but broad, NOT tall and thin. <strong>| AR:</strong> يُوصف تشالنجر بأنه قصير لكنه عريض، وليس طويلاً ونحيلاً.</div></li>
+                <li><div class="review-bullet"></div><div><strong>EN:</strong> The appointment is at 11:00 AM on Wednesday, not another day or time. <strong>| AR:</strong> الموعد الساعة 11:00 صباح يوم الأربعاء، وليس في يوم أو وقت آخر.</div></li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon green">📝</div>
+                <div><h3>Key Points to Remember</h3><div class="arabic-label">نقاط مهمة يجب حفظها</div></div>
+            </div>
+            <ul class="review-list">
+                <li><div class="review-bullet"></div><div><strong>EN:</strong> Gladys's definition of courage is the catalyst for Malone's entire adventure. <strong>| AR:</strong> تعريف جليدز للشجاعة هو حافز مغامرة مالون بالكامل.</div></li>
+                <li><div class="review-bullet"></div><div><strong>EN:</strong> McArdle's surprise shows that asking for danger is unusual for reporters. <strong>| AR:</strong> مفاجأة ماكاردل تُظهر أن طلب الخطر غير عادي للصحفيين.</div></li>
+                <li><div class="review-bullet"></div><div><strong>EN:</strong> The chapter's ending line foreshadows that the adventure begins with Challenger himself. <strong>| AR:</strong> السطر الأخير من الفصل يُشير إلى أن المغامرة تبدأ مع تشالنجر نفسه.</div></li>
+                <li><div class="review-bullet"></div><div><strong>EN:</strong> Challenger's hostile behavior toward journalists is a key plot point that drives Malone's deception. <strong>| AR:</strong> سلوك تشالنجر العدائي تجاه الصحفيين نقطة حبكة رئيسية تدفع خداع مالون.</div></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ==================== PART 9: FINAL TEST ==================== -->
+    <section class="section-full" id="final-test" style="background: linear-gradient(135deg, #f0f7ff, #f8f9fa);">
+        <div style="max-width:1200px;margin:0 auto;">
+            <div class="section-header">
+                <h2>Part Nine: Final Test</h2>
+                <div class="arabic-subtitle">الجزء التاسع: الاختبار النهائي</div>
+                <div class="divider"></div>
+            </div>
+
+            <div class="card" style="border-top:4px solid var(--accent);margin-bottom:2rem;">
+                <h3 style="color:var(--primary);margin-bottom:1.5rem;">📝 Section A: Multiple Choice Questions (5 questions)</h3>
+
+                <div class="question-card" id="fq1">
+                    <div class="question-text"><span class="question-number">1</span> What is the name of the newspaper Malone works for?</div>
+                    <div class="question-arabic">ما اسم صحيفة مالون؟</div>
+                    <div class="mcq-options">
+                        <div class="mcq-option" onclick="finalMCQ('fq1', this, 'B')"><div class="mcq-letter">A</div><div class="mcq-option-text">The Daily News</div></div>
+                        <div class="mcq-option" onclick="finalMCQ('fq1', this, 'B')"><div class="mcq-letter">B</div><div class="mcq-option-text">The Daily Gazette</div></div>
+                        <div class="mcq-option" onclick="finalMCQ('fq1', this, 'B')"><div class="mcq-letter">C</div><div class="mcq-option-text">The London Times</div></div>
+                        <div class="mcq-option" onclick="finalMCQ('fq1', this, 'B')"><div class="mcq-letter">D</div><div class="mcq-option-text">The Morning Post</div></div>
+                    </div>
+                </div>
+
+                <div class="question-card" id="fq2">
+                    <div class="question-text"><span class="question-number">2</span> Where does Gladys say true bravery comes from?</div>
+                    <div class="question-arabic">أين تقول جليدز إن الشجاعة الحقيقية تأتي؟</div>
+                    <div class="mcq-options">
+                        <div class="mcq-option" onclick="finalMCQ('fq2', this, 'A')"><div class="mcq-letter">A</div><div class="mcq-option-text">From character</div></div>
+                        <div class="mcq-option" onclick="finalMCQ('fq2', this, 'A')"><div class="mcq-letter">B</div><div class="mcq-option-text">From training</div></div>
+                        <div class="mcq-option" onclick="finalMCQ('fq2', this, 'A')"><div class="mcq-letter">C</div><div class="mcq-option-text">From wealth</div></div>
+                        <div class="mcq-option" onclick="finalMCQ('fq2', this, 'A')"><div class="mcq-letter">D</div><div class="mcq-option-text">From experience</div></div>
+                    </div>
+                </div>
+
+                <div class="question-card" id="fq3">
+                    <div class="question-text"><span class="question-number">3</span> Who tells Malone not to mention newspapers when meeting Challenger?</div>
+                    <div class="question-arabic">من يخبر مالون بعدم ذكر الصحف عند لقاء تشالنجر؟</div>
+                    <div class="mcq-options">
+                        <div class="mcq-option" onclick="finalMCQ('fq3', this, 'D')"><div class="mcq-letter">A</div><div class="mcq-option-text">Mrs. Challenger</div></div>
+                        <div class="mcq-option" onclick="finalMCQ('fq3', this, 'D')"><div class="mcq-letter">B</div><div class="mcq-option-text">Mr. McArdle</div></div>
+                        <div class="mcq-option" onclick="finalMCQ('fq3', this, 'D')"><div class="mcq-letter">C</div><div class="mcq-option-text">Gladys</div></div>
+                        <div class="mcq-option" onclick="finalMCQ('fq3', this, 'D')"><div class="mcq-letter">D</div><div class="mcq-option-text">Tarp Henry</div></div>
+                    </div>
+                </div>
+
+                <div class="question-card" id="fq4">
+                    <div class="question-text"><span class="question-number">4</span> What does Challenger have from his trip to South America?</div>
+                    <div class="question-arabic">ماذا يمتلك تشالنجر من رحلته إلى أمريكا الجنوبية؟</div>
+                    <div class="mcq-options">
+                        <div class="mcq-option" onclick="finalMCQ('fq4', this, 'C')"><div class="mcq-letter">A</div><div class="mcq-option-text">Clear photographs only</div></div>
+                        <div class="mcq-option" onclick="finalMCQ('fq4', this, 'C')"><div class="mcq-letter">B</div><div class="mcq-option-text">A captured animal</div></div>
+                        <div class="mcq-option" onclick="finalMCQ('fq4', this, 'C')"><div class="mcq-letter">C</div><div class="mcq-option-text">Damaged photographs, sketches, and some evidence</div></div>
+                        <div class="mcq-option" onclick="finalMCQ('fq4', this, 'C')"><div class="mcq-letter">D</div><div class="mcq-option-text">A detailed map</div></div>
+                    </div>
+                </div>
+
+                <div class="question-card" id="fq5">
+                    <div class="question-text"><span class="question-number">5</span> How does Malone describe his feeling at the end of the chapter?</div>
+                    <div class="question-arabic">كيف يصف مالون شعوره في نهاية الفصل؟</div>
+                    <div class="mcq-options">
+                        <div class="mcq-option" onclick="finalMCQ('fq5', this, 'A')"><div class="mcq-letter">A</div><div class="mcq-option-text">He found adventure sooner than expected</div></div>
+                        <div class="mcq-option" onclick="finalMCQ('fq5', this, 'A')"><div class="mcq-letter">B</div><div class="mcq-option-text">He wanted to go home</div></div>
+                        <div class="mcq-option" onclick="finalMCQ('fq5', this, 'A')"><div class="mcq-letter">C</div><div class="mcq-option-text">He was disappointed</div></div>
+                        <div class="mcq-option" onclick="finalMCQ('fq5', this, 'A')"><div class="mcq-letter">D</div><div class="mcq-option-text">He forgot about his mission</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="border-top:4px solid var(--success);margin-bottom:2rem;">
+                <h3 style="color:var(--primary);margin-bottom:1.5rem;">✅ Section B: True or False (5 questions)</h3>
+
+                <div class="question-card" id="fq6">
+                    <div class="question-text"><span class="question-number">6</span> Malone is 23 years old.</div>
+                    <div class="question-arabic">مالون في الثالثة والعشرين من عمره.</div>
+                    <div class="tf-buttons">
+                        <button class="tf-btn true-btn" onclick="finalTF('fq6', this, true)">TRUE ✓</button>
+                        <button class="tf-btn false-btn" onclick="finalTF('fq6', this, true)">FALSE ✗</button>
+                    </div>
+                </div>
+
+                <div class="question-card" id="fq7">
+                    <div class="question-text"><span class="question-number">7</span> Gladys laughed at Malone's proposal.</div>
+                    <div class="question-arabic">ضحك جليدز على طلب مالون.</div>
+                    <div class="tf-buttons">
+                        <button class="tf-btn true-btn" onclick="finalTF('fq7', this, false)">TRUE ✓</button>
+                        <button class="tf-btn false-btn" onclick="finalTF('fq7', this, false)">FALSE ✗</button>
+                    </div>
+                </div>
+
+                <div class="question-card" id="fq8">
+                    <div class="question-text"><span class="question-number">8</span> Challenger is described as short and enormously broad.</div>
+                    <div class="question-arabic">يُوصف تشالنجر بأنه قصير وعريض بشكل هائل.</div>
+                    <div class="tf-buttons">
+                        <button class="tf-btn true-btn" onclick="finalTF('fq8', this, true)">TRUE ✓</button>
+                        <button class="tf-btn false-btn" onclick="finalTF('fq8', this, true)">FALSE ✗</button>
+                    </div>
+                </div>
+
+                <div class="question-card" id="fq9">
+                    <div class="question-text"><span class="question-number">9</span> Malone works as a scientist.</div>
+                    <div class="question-arabic">يعمل مالون كعالم.</div>
+                    <div class="tf-buttons">
+                        <button class="tf-btn true-btn" onclick="finalTF('fq9', this, false)">TRUE ✓</button>
+                        <button class="tf-btn false-btn" onclick="finalTF('fq9', this, false)">FALSE ✗</button>
+                    </div>
+                </div>
+
+                <div class="question-card" id="fq10">
+                    <div class="question-text"><span class="question-number">10</span> Challenger agreed to see Malone despite the suspicious letter.</div>
+                    <div class="question-arabic">وافق تشالنجر على رؤية مالون رغم الرسالة المشبوهة.</div>
+                    <div class="tf-buttons">
+                        <button class="tf-btn true-btn" onclick="finalTF('fq10', this, true)">TRUE ✓</button>
+                        <button class="tf-btn false-btn" onclick="finalTF('fq10', this, true)">FALSE ✗</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="border-top:4px solid var(--info);margin-bottom:2rem;">
+                <h3 style="color:var(--primary);margin-bottom:1.5rem;">🔗 Section C: Matching (5 items)</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>Person</th><th>Role</th></tr></thead>
+                        <tbody>
+                            <tr><td class="term-en">1. Edward Malone</td><td>A. Famous zoologist</td></tr>
+                            <tr><td class="term-en">2. Gladys Hungerton</td><td>B. Quiet servant</td></tr>
+                            <tr><td class="term-en">3. Mr. McArdle</td><td>C. Malone's editor</td></tr>
+                            <tr><td class="term-en">4. Professor Challenger</td><td>D. Values courage in men</td></tr>
+                            <tr><td class="term-en">5. Austin</td><td>E. Newspaper reporter</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button class="answer-toggle" onclick="toggleAnswer(this)" style="margin-top:1rem;">Show Answer ▼</button>
+                <div class="answer-content">
+                    <div class="english-text"><strong>1→E, 2→D, 3→C, 4→A, 5→B</strong></div>
+                    <div class="arabic-text"><strong>1←هـ (صحفي)، 2←د (تُقدّر الشجاعة)، 3←ج (المحرر)، 4←أ (عالم حيوان)، 5←ب (خادم)</strong></div>
+                </div>
+            </div>
+
+            <div class="card" style="border-top:4px solid var(--warning);margin-bottom:2rem;">
+                <h3 style="color:var(--primary);margin-bottom:1.5rem;">✍️ Section D: Complete the Sentences (5 items)</h3>
+                <div class="fill-blank">
+                    <div class="fill-blank-text">1. Malone is a young _______ on the Daily Gazette.</div>
+                    <div class="fill-hint">مالون _______ شاب في صحيفة ديلي غازيت.</div>
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-blank-text">2. Gladys values _______ in a man above all else.</div>
+                    <div class="fill-hint">تُقدّر جليدز _______ في الرجل فوق كل شيء.</div>
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-blank-text">3. Challenger's _______ eyes seemed to measure every weakness.</div>
+                    <div class="fill-hint">عيون تشالنجر _______ بدت تقيس كل ضعف.</div>
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-blank-text">4. Malone pretends to be a _______ in his letter to Challenger.</div>
+                    <div class="fill-hint">يتظاهر مالون بأنه _______ في رسالته إلى تشالنجر.</div>
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-blank-text">5. Mrs. Challenger warns Malone that George is _______.</div>
+                    <div class="fill-hint">تحذّر السيدة تشالنجر مالون بأن جورج _______.</div>
+                </div>
+            </div>
+
+            <div class="card" style="border-top:4px solid #9b59b6;margin-bottom:2rem;">
+                <h3 style="color:var(--primary);margin-bottom:1.5rem;">💬 Section E: Short Answer Questions (5 questions)</h3>
+
+                <div class="question-card">
+                    <div class="question-text"><span class="question-number">16</span> Why did Malone go to the Savage Club?</div>
+                    <div class="question-arabic">لماذا ذهب مالون إلى نادي سافاج؟</div>
+                    <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+                    <div class="answer-content">
+                        <div class="english-text"><strong>Answer:</strong> Malone went to the Savage Club to find his friend Tarp Henry, who could give him information about Professor Challenger.</div>
+                        <div class="arabic-text"><strong>الإجابة:</strong> ذهب مالون إلى نادي سافاج للبحث عن صديقه ترب هنري، الذي يمكنه إعطاءه معلومات عن البروفيسور تشالنجر.</div>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-text"><span class="question-number">17</span> What trick does Malone use to write his letter to Challenger?</div>
+                    <div class="question-arabic">أي حيلة يستخدم مالون لكتابة رسالته إلى تشالنجر؟</div>
+                    <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+                    <div class="answer-content">
+                        <div class="english-text"><strong>Answer:</strong> Malone copies a complicated sentence from Challenger's latest scientific paper to make his letter seem authentic, even though he barely understands the technical language.</div>
+                        <div class="arabic-text"><strong>الإجابة:</strong> ينسخ مالون جملة معقدة من أحدث ورقة علمية لتشالنجر ليبدو رسالته أصيلة، رغم أنه بالكاد يفهم اللغة التقنية.</div>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-text"><span class="question-number">18</span> What is significant about Challenger's first words to Malone?</div>
+                    <div class="question-arabic">ما الأهمية في كلمات تشالنجر الأولى لمالون؟</div>
+                    <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+                    <div class="answer-content">
+                        <div class="english-text"><strong>Answer:</strong> Challenger's first words — "You are the young man who has difficulty understanding plain science?" — are mocking and challenging. They show that Challenger is already testing Malone and setting the tone for their relationship.</div>
+                        <div class="arabic-text"><strong>الإجابة:</strong> كلمات تشالنجر الأولى — "أنت الشاب الذي يجد صعوبة في فهم العلم البسيط؟" — ساخرة وتحديّة. تُظهر أن تشالنجر يختبر مالون بالفعل ويُحدد نبرة علاقتهما.</div>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-text"><span class="question-number">19</span> What does "London suddenly seemed too safe" mean?</div>
+                    <div class="question-arabic">ماذا يعني "بدت لندن فجأة آمنة جداً"؟</div>
+                    <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+                    <div class="answer-content">
+                        <div class="english-text"><strong>Answer:</strong> This means that after Gladys's words, Malone realized that his life in London was too comfortable and predictable. He wanted excitement, danger, and a real challenge to prove himself.</div>
+                        <div class="arabic-text"><strong>الإجابة:</strong> هذا يعني أن после كلمات جليدز، أدرك مالون أن حياته في لندن كانت مريحة جداً ومتوقعة. أراد الحماس والخطر والتحدي الحقيقي لإثبات نفسه.</div>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-text"><span class="question-number">20</span> How does the chapter end, and what effect does this ending have on the reader?</div>
+                    <div class="question-arabic">كيف ينتهي الفصل، وما التأثير الذي يُحدثه هذا النهاية على القارئ؟</div>
+                    <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+                    <div class="answer-content">
+                        <div class="english-text"><strong>Answer:</strong> The chapter ends with Malone meeting Challenger for the first time. Challenger's first words are mocking, and Malone thinks: "I had entered looking for adventure. I had found it sooner than I expected." This creates suspense and makes the reader eager to read the next chapter to find out what happens between Malone and Challenger.</div>
+                        <div class="arabic-text"><strong>الإجابة:</strong> ينتهي الفصل بلقاء مالون وتشالنجر للمرة الأولى. كلمات تشالنجر الأولى ساخرة، ويفكر مالون: "دخلتُ باحثاً عن المغامرة. وجدتُها أب مما توقعتُ." هذا يبني التشويق ويجعل القارئ حريصاً على قراءة الفصل التالي لمعرفة ما سيحدث بين مالون وتشالنجر.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="background:var(--primary-dark);color:#fff;padding:3rem 2rem;text-align:center;">
+        <div style="max-width:800px;margin:0 auto;">
+            <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:0.5rem;">The Lost World — Chapter 1</h3>
+            <p style="font-family:'Cairo';opacity:0.8;">العالم المفقود — الفصل الأول: مغامرة حلم</p>
+            <p style="opacity:0.5;margin-top:1.5rem;font-size:0.9rem;">Educational Material — مادة تعليمية</p>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <!-- THEME TOGGLE -->
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">🌙</button>
+
+    <script>
+        // ========== NAVIGATION ==========
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('open');
+        }
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('open');
+            });
+        });
+
+        // ========== SCROLL EFFECTS ==========
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('backToTop');
+            const progressBar = document.getElementById('progressBar');
+            
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            progressBar.style.width = scrolled + '%';
+        });
+
+        // ========== ANSWER TOGGLE ==========
+        function toggleAnswer(btn) {
+            const content = btn.nextElementSibling;
+            content.classList.toggle('show');
+            btn.textContent = content.classList.contains('show') ? 'Hide Answer ▲' : 'Show Answer ▼';
+        }
+
+        // ========== MCQ CHECK ==========
+        function checkMCQ(option, correctLetter) {
+            const parent = option.closest('.mcq-options');
+            const allOptions = parent.querySelectorAll('.mcq-option');
+            const letter = option.querySelector('.mcq-letter').textContent;
+            
+            allOptions.forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            option.classList.add('selected');
+            if (letter === correctLetter) {
+                option.classList.add('correct');
+            } else {
+                option.classList.add('incorrect');
+                // Highlight correct answer
+                allOptions.forEach(opt => {
+                    if (opt.querySelector('.mcq-letter').textContent === correctLetter) {
+                        opt.classList.add('correct');
+                    }
+                });
+            }
+        }
+
+        // ========== TRUE/FALSE CHECK ==========
+        function checkTF(btn, correctIsTrue) {
+            const parent = btn.closest('.tf-buttons');
+            const allBtns = parent.querySelectorAll('.tf-btn');
+            const isTrue = btn.classList.contains('true-btn');
+            
+            allBtns.forEach(b => b.classList.remove('selected', 'correct', 'incorrect'));
+            btn.classList.add('selected');
+            
+            if (isTrue === correctIsTrue) {
+                btn.classList.add('correct');
+            } else {
+                btn.classList.add('incorrect');
+                allBtns.forEach(b => {
+                    if ((b.classList.contains('true-btn') && correctIsTrue) || 
+                        (b.classList.contains('false-btn') && !correctIsTrue)) {
+                        b.classList.add('correct');
+                    }
+                });
+            }
+        }
+
+        // ========== FILL BLANK CHECK ==========
+        function checkBlank(input, correctAnswer) {
+            const value = input.value.toLowerCase().trim();
+            input.classList.remove('correct', 'incorrect');
+            if (value === correctAnswer.toLowerCase()) {
+                input.classList.add('correct');
+            } else if (value.length > 0) {
+                input.classList.add('incorrect');
+            }
+        }
+
+        // ========== QUIZ SCORING ==========
+        let quizAnswers = {};
+        let quizTotal = 15;
+
+        function quizMCQ(qId, option, correctLetter) {
+            const parent = option.closest('.mcq-options');
+            const allOptions = parent.querySelectorAll('.mcq-option');
+            const letter = option.querySelector('.mcq-letter').textContent;
+            
+            allOptions.forEach(opt => opt.classList.remove('selected', 'correct', 'incorrect'));
+            option.classList.add('selected');
+            
+            if (letter === correctLetter) {
+                option.classList.add('correct');
+                quizAnswers[qId] = true;
+            } else {
+                option.classList.add('incorrect');
+                allOptions.forEach(opt => {
+                    if (opt.querySelector('.mcq-letter').textContent === correctLetter) opt.classList.add('correct');
+                });
+                quizAnswers[qId] = false;
+            }
+        }
+
+        function quizTF(qId, btn, correctIsTrue) {
+            const parent = btn.closest('.tf-buttons');
+            const allBtns = parent.querySelectorAll('.tf-btn');
+            const isTrue = btn.classList.contains('true-btn');
+            
+            allBtns.forEach(b => b.classList.remove('selected', 'correct', 'incorrect'));
+            btn.classList.add('selected');
+            
+            if (isTrue === correctIsTrue) {
+                btn.classList.add('correct');
+                quizAnswers[qId] = true;
+            } else {
+                btn.classList.add('incorrect');
+                quizAnswers[qId] = false;
+            }
+        }
+
+        function calculateScore() {
+            let score = 0;
+            for (let i = 1; i <= quizTotal; i++) {
+                if (quizAnswers['q' + i]) score++;
+            }
+            const display = document.getElementById('scoreDisplay');
+            const number = document.getElementById('scoreNumber');
+            const arabic = document.getElementById('scoreArabic');
+            display.style.display = 'block';
+            number.textContent = score + ' / ' + quizTotal;
+            
+            const percentage = Math.round((score / quizTotal) * 100);
+            let msg = '';
+            if (percentage >= 90) msg = 'ممتاز! Excellent! 🎉';
+            else if (percentage >= 70) msg = 'جيد جداً! Very Good! 👍';
+            else if (percentage >= 50) msg = 'مقبول. Pass. Keep studying! 📚';
+            else msg = 'يحتاج تدريب أكثر. Needs more practice. 💪';
+            arabic.textContent = msg + ' (' + percentage + '%)';
+        }
+
+        // ========== FINAL TEST SCORING ==========
+        let finalAnswers = {};
+
+        function finalMCQ(qId, option, correctLetter) {
+            const parent = option.closest('.mcq-options');
+            const allOptions = parent.querySelectorAll('.mcq-option');
+            const letter = option.querySelector('.mcq-letter').textContent;
+            
+            allOptions.forEach(opt => opt.classList.remove('selected', 'correct', 'incorrect'));
+            option.classList.add('selected');
+            
+            if (letter === correctLetter) {
+                option.classList.add('correct');
+                finalAnswers[qId] = true;
+            } else {
+                option.classList.add('incorrect');
+                allOptions.forEach(opt => {
+                    if (opt.querySelector('.mcq-letter').textContent === correctLetter) opt.classList.add('correct');
+                });
+                finalAnswers[qId] = false;
+            }
+        }
+
+        function finalTF(qId, btn, correctIsTrue) {
+            const parent = btn.closest('.tf-buttons');
+            const allBtns = parent.querySelectorAll('.tf-btn');
+            const isTrue = btn.classList.contains('true-btn');
+            
+            allBtns.forEach(b => b.classList.remove('selected', 'correct', 'incorrect'));
+            btn.classList.add('selected');
+            
+            if (isTrue === correctIsTrue) {
+                btn.classList.add('correct');
+                finalAnswers[qId] = true;
+            } else {
+                btn.classList.add('incorrect');
+                finalAnswers[qId] = false;
+            }
+        }
+
+        // ========== DARK MODE ==========
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const btn = document.querySelector('.theme-toggle');
+            btn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        }
+
+        // Load saved theme
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.querySelector('.theme-toggle').textContent = '☀️';
+        }
+
+        // ========== ACTIVE NAV LINK ==========
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
